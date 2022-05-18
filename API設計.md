@@ -45,7 +45,7 @@ SlackユーザーIDを指定して、確定している担当日情報を取得�
 {
   ok: false,
   ts: 1652835159,
-  reason: "id not found"
+  reason: "ID Not Found"
 }
 ```
 
@@ -82,6 +82,24 @@ SlackユーザーID・希望日・元の担当日・枠種別を指定して、�
     date: 20220526,
     type: "assigned"
   }
+}
+```
+
+#### 400
+```js
+{
+  ok: false,
+  ts: 1652835159,
+  reason: "Invalid Date"
+}
+```
+
+#### 401
+```js
+{
+  ok: false,
+  ts: 1652835159,
+  reason: "Unauthorized"
 }
 ```
 
