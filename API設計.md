@@ -63,7 +63,7 @@ SlackユーザーIDを指定して、担当情報の確定状態を取得する�
   ok: true,
   ts: 1652835159
   status: {
-    data: 20220620
+    date: 20220620
     pending: true,
     response: "postpone",
   }
