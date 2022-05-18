@@ -23,6 +23,7 @@ Authorization Headerにトークンを入れてリクエストする。無効な
 ## `/api` エンドポイント設計
 
 ### `GET /api/assignment/:id`
+SlackユーザーIDを指定して、確定している担当日情報を取得する。
 
 #### 200
 ```js
@@ -30,7 +31,41 @@ Authorization Headerにトークンを入れてリクエストする。無効な
   ok: true,
   ts: 1652835159
   assignment: {
-    date: 20220518
+    date: 20220518,
+  }
+}
+```
+
+#### 400
+```js
+{
+  ok: false,
+  ts: 1652835159,
+  reason: "id not found"
+}
+```
+
+#### 401
+```js
+{
+  ok: false,
+  ts: 1652835159,
+  reason: "Unauthorized"
+}
+```
+
+### `GET /api/status/:id`
+SlackユーザーIDを指定して、担当情報の確定状態を取得する。
+
+#### 200
+```js
+{
+  ok: true,
+  ts: 1652835159
+  status: {
+    data: 20220620
+    pending: true,
+    response: "postpone",
   }
 }
 ```
