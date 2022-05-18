@@ -30,3 +30,19 @@ V2アップデートに向けた設計
   }
 }
 ```
+
+#### 400
+```js
+{
+  ok: false,
+  reason: "id not found"
+}
+```
+
+#### 401
+```js
+{
+  ok: false,
+  reason: "Unauthorized"
+}
+```
