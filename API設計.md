@@ -3,27 +3,29 @@ Authorization Headerにトークンを入れてリクエストする。無効な
 
 クライアント側がデータを受け取った場合は、リクエスト署名を検証してから使う。検証の手順は後述する。
 
-## 概要
+# 概要
 
-### `/api`
+- `/api`
 内部API用エンドポイント
 
-### `/check`
+- `/check`
 死活管理用エンドポイント
 
-### `/events`
+- `/events`
 イベントサブスクリプション用エンドポイント
 
-### `/interactivity`
+- `/interactivity`
 ユーザー操作用エンドポイント
 
-### `/slash`
+- `/slash`
 スラッシュコマンド用エンドポイント
 
-## `/api` エンドポイント設計
+# `/api` エンドポイント設計
 
-### `GET /api/assignment/:id`
+## `GET /api/assignment/:id`
 SlackユーザーIDを指定して、確定している担当日情報を取得する。
+
+### レスポンス例
 
 #### 200
 ```js
@@ -54,7 +56,8 @@ SlackユーザーIDを指定して、確定している担当日情報を取得�
 }
 ```
 
-### `GET /api/status/:id`
+<!--
+## `GET /api/status/:id`
 SlackユーザーIDを指定して、担当情報の確定状態を取得する。
 
 #### 200
@@ -87,3 +90,4 @@ SlackユーザーIDを指定して、担当情報の確定状態を取得する�
   reason: "Unauthorized"
 }
 ```
+-->
