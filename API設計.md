@@ -22,7 +22,7 @@ V2アップデートに向けた設計
 ### `GET /api/assignment/:id`
 
 #### 200
-```json
+```js
 {
   ok: true,
   assignment: {
