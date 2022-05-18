@@ -58,13 +58,14 @@ SlackユーザーIDを指定して、確定している担当日情報を取得�
 }
 ```
 
-## `PUT /api/v2/assignment/:id`
-SlackユーザーIDを指定して、確定している担当日情報を取得する。
+## `PUT /api/v2/assignment/`
+SlackユーザーID・希望日・元の担当日・枠種別を指定して、講座に登録する。
 
 ### パラメーター例
 ```js
 {
   date: 20220526,
+  id: U123456789,
   original_assigned: 20220519,
   type: "assigned"
 }
