@@ -21,8 +21,9 @@ Authorization Headerにトークンを入れてリクエストする。無効な
 スラッシュコマンド用エンドポイント
 
 # `/api` エンドポイント設計
+`/api/v2` エンドポイントにリクエストする
 
-## `GET /api/assignment/:id`
+## `GET /api/v2/assignment/:id`
 SlackユーザーIDを指定して、確定している担当日情報を取得する。
 
 ### レスポンス例
@@ -31,9 +32,10 @@ SlackユーザーIDを指定して、確定している担当日情報を取得�
 ```js
 {
   ok: true,
-  ts: 1652835159
+  ts: 1652835159,
   assignment: {
-    date: 20220518,
+    assigned: true
+    date: 20220519,
   }
 }
 ```
@@ -53,6 +55,32 @@ SlackユーザーIDを指定して、確定している担当日情報を取得�
   ok: false,
   ts: 1652835159,
   reason: "Unauthorized"
+}
+```
+
+## `PUT /api/v2/assignment/:id`
+SlackユーザーIDを指定して、確定している担当日情報を取得する。
+
+### パラメーター例
+```js
+{
+  date: 20220526,
+  original_assigned: 20220519,
+  type: "assigned"
+}
+```
+
+### レスポンス例
+
+#### 200
+```js
+{
+  ok: true,
+  ts: 1652835159,
+  assignment: {
+    date: 20220526,
+    type: "assigned"
+  }
 }
 ```
 
