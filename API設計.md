@@ -20,3 +20,13 @@ V2アップデートに向けた設計
 ## `/api`エンドポイント設計
 
 ### `GET /api/assignment/:id`
+
+#### 200
+```json
+{
+  ok: true,
+  assignment: {
+    date: 20220518
+  }
+}
+```
