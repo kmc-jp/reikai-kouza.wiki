@@ -118,8 +118,8 @@ SlackユーザーID・希望日・元の担当日・枠種別を指定して、�
 ## `GET /api/v2/management/members.info/`
 ユーザー情報の一覧を取得する
 
-## `GET /api/v2/management/members.update/`
+## `PUT /api/v2/management/members.update/`
 メンバーの追加・削除を行う
 
-## `GET /api/v2/management/meetings.update/`
+## `PUT /api/v2/management/meetings.update/`
 例会の開催情報を更新する
