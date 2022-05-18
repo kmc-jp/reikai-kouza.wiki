@@ -124,6 +124,54 @@ SlackユーザーID・希望日・元の担当日・枠種別を指定して、�
 ## `PUT /api/v2/assignment.cancel/`
 ユーザーIDと日付を指定して、講座の担当をキャンセルする
 
+### パラメーター例
+```js
+{
+  date: 20220526,
+  id: U123456789,
+}
+```
+
+### レスポンス例
+
+#### 200
+```js
+{
+  ok: true,
+  ts: 1652835159,
+  canceled_assignment: {
+    date: 20220526,
+    type: "assigned"
+  }
+}
+```
+
+#### 400
+```js
+{
+  ok: false,
+  ts: 1652835159,
+  reason: "Assignment Not Found"
+}
+```
+
+#### 401
+```js
+{
+  ok: false,
+  ts: 1652835159,
+  reason: "Unauthorized"
+}
+```
+
+#### 404
+```js
+{
+  ok: false,
+  ts: 1652835159,
+  reason: "Not found"
+}
+```
 
 ## `GET /api/v2/assignment.info/`
 直近の担当者情報を取得する (部員に公開されている範囲の情報のみ)
