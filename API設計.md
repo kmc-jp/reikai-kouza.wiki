@@ -76,7 +76,7 @@ SlackユーザーIDを指定して、確定している担当日の状態を取�
 }
 ```
 
-## `PUT /api/v2/assignment.register/`
+## `POST /api/v2/assignment.register/`
 SlackユーザーID・希望日・元の担当日 (botによる割り当ての場合のみ) ・枠種別を指定して、講座に登録する。
 
 ### パラメーター例
@@ -131,7 +131,7 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 }
 ```
 
-## `PUT /api/v2/assignment.cancel/`
+## `POST /api/v2/assignment.cancel/`
 ユーザーIDと日付を指定して、講座の担当をキャンセルする
 
 ### パラメーター例
@@ -409,8 +409,8 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 }
 ```
 
-## `PUT /api/v2/management/members.update/`
+## `POST /api/v2/management/members.update/`
 メンバーの追加・削除を行う
 
-## `PUT /api/v2/management/meetings.update/`
+## `POST /api/v2/management/meetings.update/`
 例会の開催情報を更新する
