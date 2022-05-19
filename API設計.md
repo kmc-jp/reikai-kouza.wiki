@@ -498,7 +498,59 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 ```
 
 ## `POST /api/v2/management/members.update/`
-メンバーの追加・削除を行う
+メンバーの追加・削除を行う。1回のリクエストでは、追加と削除の一方のみ可能。複数のIDを列挙する場合は、`,`で結合して記述する
+
+### パラメーター例
+```js
+{
+  action: "delete",
+  id: "U123456789,U234567890"
+}
+```
+
+### レスポンス例
+
+#### 200
+```js
+{
+  ok: true,
+  result: {
+    action: "delete",
+    id: [
+      "U123456789",
+      "U234567890"
+    ]
+  },
+  ts: 1652835159
+}
+```
+
+#### 400
+```js
+{
+  ok: false,
+  reason: "Action Invalid",
+  ts: 1652835159
+}
+```
+
+#### 401
+```js
+{
+  ok: false,
+  reason: "Unauthorized",
+  ts: 1652835159
+}
+```
+
+#### 404
+```js
+{
+  ok: false,
+  reason: "Not found",
+  ts: 1652835159
+}
+```
 
 ## `POST /api/v2/management/meetings.update/`
 例会の開催情報を更新する
