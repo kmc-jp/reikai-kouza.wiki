@@ -32,10 +32,12 @@ SlackユーザーIDを指定して、確定している担当日の状態を取�
 ```js
 {
   ok: true,
+  id: "U123456789",
   ts: 1652835159,
   assignment: {
     assigned: true
     date: 20220519,
+    quota_by_bot: true
   }
 }
 ```
@@ -68,15 +70,15 @@ SlackユーザーIDを指定して、確定している担当日の状態を取�
 ```
 
 ## `PUT /api/v2/assignment/`
-SlackユーザーID・希望日・元の担当日・枠種別を指定して、講座に登録する。
+SlackユーザーID・希望日・元の担当日 (botによる割り当ての場合のみ) ・枠種別を指定して、講座に登録する。
 
 ### パラメーター例
 ```js
 {
   date: 20220526,
-  id: U123456789,
+  id: "U123456789",
   original_assigned: 20220519,
-  type: "assigned"
+  quota_by_bot: true
 }
 ```
 
@@ -86,10 +88,11 @@ SlackユーザーID・希望日・元の担当日・枠種別を指定して、�
 ```js
 {
   ok: true,
+  id: "U123456789",
   ts: 1652835159,
   assignment: {
     date: 20220526,
-    type: "assigned"
+    quota_by_bot: true,
   }
 }
 ```
@@ -128,7 +131,7 @@ SlackユーザーID・希望日・元の担当日・枠種別を指定して、�
 ```js
 {
   date: 20220526,
-  id: U123456789,
+  id: "U123456789",
 }
 ```
 
@@ -138,10 +141,11 @@ SlackユーザーID・希望日・元の担当日・枠種別を指定して、�
 ```js
 {
   ok: true,
+  id: "U123456789",
   ts: 1652835159,
   canceled_assignment: {
     date: 20220526,
-    type: "assigned"
+    quota_by_bot: false
   }
 }
 ```
@@ -175,6 +179,23 @@ SlackユーザーID・希望日・元の担当日・枠種別を指定して、�
 
 ## `GET /api/v2/assignment.info/`
 直近の担当者情報を取得する (部員に公開されている範囲の情報のみ)
+
+### レスポンス例
+
+#### 200
+```js
+{
+  ok: true,
+  assignments: [
+    {
+      id: "U123456789",
+      date: 20220519,
+      quota_by_bot: true
+    }
+  ],
+  ts: 1652835159,
+}
+```
 
 ## `GET /api/v2/meetings.info/`
 2ヶ月先までの例会の開催日を取得する
