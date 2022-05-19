@@ -131,6 +131,61 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 }
 ```
 
+## `POST /api/v2/assignment.update/`
+確定済みの講座を延期する。
+
+### パラメーター例
+```js
+{
+  from: 20220526,
+  id: "U123456789",
+  to: 20220530
+}
+```
+
+### レスポンス例
+
+#### 200
+```js
+{
+  ok: true,
+  assignment: {
+    date: 20220530,
+    original_date: 20220526
+    quota_by_bot: true
+  },
+  id: "U123456789",
+  ts: 1652835159
+}
+```
+
+#### 400
+```js
+{
+  ok: false,
+  reason: "",
+  ts: 1652835159
+}
+```
+
+#### 401
+```js
+{
+  ok: false,
+  reason: "Unauthorized",
+  ts: 1652835159
+}
+```
+
+#### 404
+```js
+{
+  ok: false,
+  reason: "Not found",
+  ts: 1652835159
+}
+```
+
 ## `POST /api/v2/assignment.cancel/`
 ユーザーIDと日付を指定して、講座の担当をキャンセルする
 
