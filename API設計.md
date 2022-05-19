@@ -42,7 +42,8 @@ SlackユーザーIDを指定して、確定している担当日の状態を取�
   assignment: {
     assigned: true,
     date: 20220519,
-    quota_by_bot: true
+    quota_by_bot: true,
+    title: "ねこ入門"
   },
   id: "U123456789",
   ts: 1652835159
@@ -77,7 +78,7 @@ SlackユーザーIDを指定して、確定している担当日の状態を取�
 ```
 
 ## `POST /api/v2/assignment.register/`
-SlackユーザーID・希望日・元の担当日 (botによる割り当ての場合のみ) ・枠種別を指定して、講座に登録する。
+SlackユーザーID・希望日・元の担当日 (botによる割り当ての場合のみ) ・枠種別・講座タイトルを指定して、講座に登録する。
 
 ### パラメーター例
 ```js
@@ -85,7 +86,8 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
   date: 20220526,
   id: "U123456789",
   original_assigned: 20220519,
-  quota_by_bot: true
+  quota_by_bot: true,
+  title: "ねこ入門"
 }
 ```
 
@@ -97,7 +99,8 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
   ok: true,
   assignment: {
     date: 20220526,
-    quota_by_bot: true
+    quota_by_bot: true,
+    title: "ねこ入門"
   },
   id: "U123456789",
   ts: 1652835159
@@ -132,14 +135,23 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 ```
 
 ## `POST /api/v2/assignment.update/`
-確定済みの講座を延期する。
+確定済みの講座を延期・および講座タイトルの更新を行う。
 
 ### パラメーター例
 ```js
 {
   from: 20220526,
   id: "U123456789",
+  target: "date",
   to: 20220530
+}
+```
+
+```js
+{
+  id: "U123456789",
+  target: "title",
+  to: "ねこ入門 - 改"
 }
 ```
 
@@ -151,8 +163,23 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
   ok: true,
   assignment: {
     date: 20220530,
-    original_date: 20220526
-    quota_by_bot: true
+    original_date: 20220526,
+    quota_by_bot: true,
+    title: "ねこ入門"
+  },
+  id: "U123456789",
+  ts: 1652835159
+}
+```
+
+```js
+{
+  ok: true,
+  assignment: {
+    date: 20220526,
+    original_title: "ねこ入門",
+    quota_by_bot: true,
+    title: "ねこ入門 - 改"
   },
   id: "U123456789",
   ts: 1652835159
@@ -163,7 +190,7 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 ```js
 {
   ok: false,
-  reason: "",
+  reason: "Title Too Long",
   ts: 1652835159
 }
 ```
@@ -252,12 +279,14 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
     {
       id: "U123456789",
       date: 20220519,
-      quota_by_bot: true
+      quota_by_bot: true,
+      title: "ねこ入門"
     },
     {
       id: "U234567890",
       date: 20220526,
-      quota_by_bot: false
+      quota_by_bot: false,
+      title: "ねこのふりをする方法"
     }
   ],
   ts: 1652835159,
@@ -358,17 +387,20 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
     {
       id: "U123456789",
       date: 20220519,
-      quota_by_bot: true
+      quota_by_bot: true,
+      title: "ねこ入門"
     },
     {
       id: "U234567890",
       date: 20220526,
-      quota_by_bot: false
+      quota_by_bot: false,
+      title: ""        // 講座タイトルは空文字列として取得される場合もある
     },
     {
       id: "U123456789",
       date: 20220606,
-      quota_by_bot: false
+      quota_by_bot: false,
+      title: "ねこのふりをする方法 - 改"
     }
   ],
   ts: 1652835159,
