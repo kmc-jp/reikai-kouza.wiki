@@ -23,8 +23,15 @@ Authorization Headerにトークンを入れてリクエストする。無効な
 # `/api` エンドポイント設計
 `/api/v2` エンドポイントにリクエストする
 
-## `GET /api/v2/assignment/:id`
+## `GET /api/v2/assignment/`
 SlackユーザーIDを指定して、確定している担当日の状態を取得する。
+
+### パラメーター例
+```js
+{
+  id: "U123456789"
+}
+```
 
 ### レスポンス例
 
@@ -69,7 +76,7 @@ SlackユーザーIDを指定して、確定している担当日の状態を取�
 }
 ```
 
-## `PUT /api/v2/assignment/`
+## `PUT /api/v2/assignment.register/`
 SlackユーザーID・希望日・元の担当日 (botによる割り当ての場合のみ) ・枠種別を指定して、講座に登録する。
 
 ### パラメーター例
