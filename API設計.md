@@ -2,7 +2,7 @@ V2アップデートに向けた設計
 
 Authorization Headerにトークンを入れてリクエストする。無効なトークンの場合は401を返す。その他の一般エラーに対しては400を返す。`reason`フィールドにエラーの詳細が入っているが、エラーメッセージは変更される場合がありあくまで補助的なものである。また、400番台エラー時の`reason`フィールドの存在は保証しない。
 
-クライアント側がデータを受け取った場合は、リクエスト署名を検証してから使う。検証の手順は後述する。
+クライアント側がデータを受け取った場合は、リクエスト署名を検証してから使う。検証の手順は後述する。また、署名用トークンにAPIバージョンを記載する。
 
 # 概要
 
@@ -22,9 +22,8 @@ Authorization Headerにトークンを入れてリクエストする。無効な
 スラッシュコマンド用エンドポイント
 
 # `/api` エンドポイント設計
-`/api/v2` エンドポイントにリクエストする
 
-## `GET /api/v2/assignment/`
+## `GET /api/assignment/`
 SlackユーザーIDを指定して、確定している担当日の状態を取得する。
 
 ### パラメーター例
@@ -78,7 +77,7 @@ SlackユーザーIDを指定して、確定している担当日の状態を取�
 }
 ```
 
-## `POST /api/v2/assignment.register/`
+## `POST /api/assignment.register/`
 SlackユーザーID・希望日・元の担当日 (botによる割り当ての場合のみ) ・枠種別・講座タイトルを指定して、講座に登録する。
 
 ### パラメーター例
@@ -135,7 +134,7 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 }
 ```
 
-## `POST /api/v2/assignment.update/`
+## `POST /api/assignment.update/`
 確定済みの講座を延期・および講座タイトルの更新を行う。
 
 ### パラメーター例
@@ -214,7 +213,7 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 }
 ```
 
-## `POST /api/v2/assignment.cancel/`
+## `POST /api/assignment.cancel/`
 ユーザーIDと日付を指定して、講座の担当をキャンセルする
 
 ### パラメーター例
@@ -267,7 +266,7 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 }
 ```
 
-## `GET /api/v2/assignment.info/`
+## `GET /api/assignment.info/`
 直近の担当者情報を取得する (部員に公開されている範囲の情報のみ)
 
 ### レスポンス例
@@ -321,7 +320,7 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 }
 ```
 
-## `GET /api/v2/meetings.info/`
+## `GET /api/meetings.info/`
 2ヶ月先までの例会の開催日を取得する
 
 ### レスポンス例
@@ -375,7 +374,7 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 }
 ```
 
-## `GET /api/v2/management/assignment.info/`
+## `GET /api/management/assignment.info/`
 担当者情報を取得する (確定済みのもの全て)
 
 ### レスポンス例
@@ -435,7 +434,7 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 }
 ```
 
-## `GET /api/v2/management/members.info/`
+## `GET /api/management/members.info/`
 ユーザー情報の一覧を取得する
 
 `id`を除き、レスポンスに含ませたいフィルードは`,`で結合して記述する
@@ -497,7 +496,7 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 }
 ```
 
-## `POST /api/v2/management/members.update/`
+## `POST /api/management/members.update/`
 メンバーの追加・削除を行う。1回のリクエストでは、追加と削除の一方のみ可能。複数のIDを列挙する場合は、`,`で結合して記述する
 
 ### パラメーター例
@@ -552,7 +551,7 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 }
 ```
 
-## `POST /api/v2/management/meetings.update/`
+## `POST /api/management/meetings.update/`
 例会の開催情報を更新する
 
 ### パラメーター例
