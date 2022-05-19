@@ -35,7 +35,7 @@ SlackユーザーIDを指定して、確定している担当日の状態を取�
   id: "U123456789",
   ts: 1652835159,
   assignment: {
-    assigned: true
+    assigned: true,
     date: 20220519,
     quota_by_bot: true
   }
