@@ -554,3 +554,52 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 
 ## `POST /api/v2/management/meetings.update/`
 例会の開催情報を更新する
+
+### パラメーター例
+```js
+{
+  date: 20220718,
+  held: false
+}
+```
+
+### レスポンス例
+
+#### 200
+```js
+{
+  ok: true,
+  changed_meeting: {
+    date: 20220718,
+    held: false
+  },
+  ts: 1652835159
+}
+```
+
+#### 400
+```js
+{
+  ok: false,
+  reason: "Meeting Date Invalid",
+  ts: 1652835159
+}
+```
+
+#### 401
+```js
+{
+  ok: false,
+  reason: "Unauthorized",
+  ts: 1652835159
+}
+```
+
+#### 404
+```js
+{
+  ok: false,
+  reason: "Not found",
+  ts: 1652835159
+}
+```
