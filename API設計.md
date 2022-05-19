@@ -32,13 +32,13 @@ SlackユーザーIDを指定して、確定している担当日の状態を取�
 ```js
 {
   ok: true,
-  id: "U123456789",
-  ts: 1652835159,
   assignment: {
     assigned: true,
     date: 20220519,
     quota_by_bot: true
-  }
+  },
+  id: "U123456789",
+  ts: 1652835159
 }
 ```
 
@@ -46,8 +46,8 @@ SlackユーザーIDを指定して、確定している担当日の状態を取�
 ```js
 {
   ok: false,
-  ts: 1652835159,
-  reason: "ID Not Found"
+  reason: "ID Not Found",
+  ts: 1652835159
 }
 ```
 
@@ -64,8 +64,8 @@ SlackユーザーIDを指定して、確定している担当日の状態を取�
 ```js
 {
   ok: false,
-  ts: 1652835159,
-  reason: "Not found"
+  reason: "Not found",
+  ts: 1652835159
 }
 ```
 
@@ -88,12 +88,12 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 ```js
 {
   ok: true,
-  id: "U123456789",
-  ts: 1652835159,
   assignment: {
     date: 20220526,
     quota_by_bot: true
-  }
+  },
+  id: "U123456789",
+  ts: 1652835159
 }
 ```
 
@@ -101,8 +101,8 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 ```js
 {
   ok: false,
-  ts: 1652835159,
-  reason: "Invalid Date"
+  reason: "Invalid Date",
+  ts: 1652835159
 }
 ```
 
@@ -110,8 +110,8 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 ```js
 {
   ok: false,
-  ts: 1652835159,
-  reason: "Unauthorized"
+  reason: "Unauthorized",
+  ts: 1652835159
 }
 ```
 
@@ -119,8 +119,8 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 ```js
 {
   ok: false,
-  ts: 1652835159,
-  reason: "Not found"
+  reason: "Not found",
+  ts: 1652835159
 }
 ```
 
@@ -141,12 +141,12 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 ```js
 {
   ok: true,
-  id: "U123456789",
-  ts: 1652835159,
   canceled_assignment: {
     date: 20220526,
     quota_by_bot: false
-  }
+  },
+  id: "U123456789",
+  ts: 1652835159
 }
 ```
 
@@ -154,8 +154,8 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 ```js
 {
   ok: false,
-  ts: 1652835159,
-  reason: "Assignment Not Found"
+  reason: "Assignment Not Found",
+  ts: 1652835159
 }
 ```
 
@@ -163,8 +163,8 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 ```js
 {
   ok: false,
-  ts: 1652835159,
-  reason: "Unauthorized"
+  reason: "Unauthorized",
+  ts: 1652835159
 }
 ```
 
@@ -172,8 +172,8 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 ```js
 {
   ok: false,
-  ts: 1652835159,
-  reason: "Not found"
+  reason: "Not found",
+  ts: 1652835159
 }
 ```
 
@@ -206,8 +206,8 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 ```js
 {
   ok: false,
-  ts: 1652835159,
-  reason: ""
+  reason: "",
+  ts: 1652835159
 }
 ```
 
@@ -215,8 +215,8 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 ```js
 {
   ok: false,
-  ts: 1652835159,
-  reason: "Unauthorized"
+  reason: "Unauthorized",
+  ts: 1652835159
 }
 ```
 
@@ -224,8 +224,8 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 ```js
 {
   ok: false,
-  ts: 1652835159,
-  reason: "Not found"
+  reason: "Not found",
+  ts: 1652835159
 }
 ```
 
@@ -260,8 +260,8 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 ```js
 {
   ok: false,
-  ts: 1652835159,
-  reason: ""
+  reason: "",
+  ts: 1652835159
 }
 ```
 
@@ -269,8 +269,8 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 ```js
 {
   ok: false,
-  ts: 1652835159,
-  reason: "Unauthorized"
+  reason: "Unauthorized",
+  ts: 1652835159
 }
 ```
 
@@ -278,8 +278,8 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 ```js
 {
   ok: false,
-  ts: 1652835159,
-  reason: "Not found"
+  reason: "Not found",
+  ts: 1652835159
 }
 ```
 
@@ -317,8 +317,8 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 ```js
 {
   ok: false,
-  ts: 1652835159,
-  reason: ""
+  reason: "",
+  ts: 1652835159
 }
 ```
 
@@ -326,8 +326,8 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 ```js
 {
   ok: false,
-  ts: 1652835159,
-  reason: "Unauthorized"
+  reason: "Unauthorized",
+  ts: 1652835159
 }
 ```
 
@@ -335,8 +335,8 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 ```js
 {
   ok: false,
-  ts: 1652835159,
-  reason: "Not found"
+  reason: "Not found",
+  ts: 1652835159
 }
 ```
 
@@ -348,8 +348,8 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 ### パラメーター例
 ```js
 {
-  id: "U123456789,U234567890",
   filter: "preferred_day_of_week, assigned_date"        // idは常に含まれるので、指定しなくても良い
+  id: "U123456789,U234567890",
 }
 ```
 
@@ -361,14 +361,14 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
   ok: true,
   members: [
     {
+      assigned_date: 20220519,
       id: U123456789,
-      preferred_day_of_week: "Monday",
-      assigned_date: 20220519
+      preferred_day_of_week: "Monday"
     },
     {
+      assigned_date: 20220526,
       id: U234567890,
-      preferred_day_of_week: "Both",
-      assigned_date: 20220526
+      preferred_day_of_week: "Both"
     }
   ],
   ts: 1652835159
@@ -379,8 +379,8 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 ```js
 {
   ok: false,
-  ts: 1652835159,
-  reason: "Field Not Found"
+  reason: "Field Not Found",
+  ts: 1652835159
 }
 ```
 
@@ -388,8 +388,8 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 ```js
 {
   ok: false,
-  ts: 1652835159,
-  reason: "Unauthorized"
+  reason: "Unauthorized",
+  ts: 1652835159
 }
 ```
 
@@ -397,8 +397,8 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 ```js
 {
   ok: false,
-  ts: 1652835159,
-  reason: "Not found"
+  reason: "Not found",
+  ts: 1652835159
 }
 ```
 
