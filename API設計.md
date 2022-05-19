@@ -348,8 +348,8 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 ### パラメーター例
 ```js
 {
-  filter: "preferred_day_of_week, assigned_date"        // idは常に含まれるので、指定しなくても良い
-  id: "U123456789,U234567890",
+  filter: "preferred_day_of_week, assigned_date",        // idは常に含まれるので、指定しなくても良い
+  id: "U123456789,U234567890"
 }
 ```
 
