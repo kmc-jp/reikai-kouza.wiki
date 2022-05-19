@@ -343,6 +343,65 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 ## `GET /api/v2/management/members.info/`
 ユーザー情報の一覧を取得する
 
+`id`を除き、レスポンスに含ませたいフィルードは`,`で結合して記述する
+
+### パラメーター例
+```js
+{
+  id: "U123456789,U234567890",
+  filter: "preferred_day_of_week, assigned_date"        // idは常に含まれるので、指定しなくても良い
+}
+```
+
+### レスポンス例
+
+#### 200
+```js
+{
+  ok: true,
+  members: [
+    {
+      id: U123456789,
+      preferred_day_of_week: "Monday",
+      assigned_date: 20220519
+    },
+    {
+      id: U234567890,
+      preferred_day_of_week: "Both",
+      assigned_date: 20220526
+    }
+  ],
+  ts: 1652835159
+}
+```
+
+#### 400
+```js
+{
+  ok: false,
+  ts: 1652835159,
+  reason: "Field Not Found"
+}
+```
+
+#### 401
+```js
+{
+  ok: false,
+  ts: 1652835159,
+  reason: "Unauthorized"
+}
+```
+
+#### 404
+```js
+{
+  ok: false,
+  ts: 1652835159,
+  reason: "Not found"
+}
+```
+
 ## `PUT /api/v2/management/members.update/`
 メンバーの追加・削除を行う
 
