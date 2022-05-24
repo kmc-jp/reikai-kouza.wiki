@@ -575,6 +575,80 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 }
 ```
 
+## `GET /api/management/all_assignments.history/`
+過去の全ての例会講座の一覧を取得する
+
+### レスポンス例
+
+#### 200
+```js
+{
+  ok: true,
+  assignments: [
+    {
+      assignment_id: 1000012,
+      date: 20220519,
+      id: "U123456789",
+      quota_by_bot: true,
+      title: "ねこ入門",
+      material_url: ""
+    },
+    {
+      assignment_id: 1000013,
+      date: 20220519,
+      id: "U234567890",
+      quota_by_bot: false,
+      title: "京都ねこスポット10選",
+      material_url: "https://example.com"
+    },
+    {
+      assignment_id: 1000015,
+      date: 20220526,
+      id: "U345678901",
+      quota_by_bot: false,
+      title: "未定",
+      material_url: ""
+    },
+    {
+      assignment_id: 1000016,
+      date: 20220530,
+      id: "U123456789",
+      quota_by_bot: false,
+      title: "ねこ入門 -  改",
+      material_url: "https://example.com"
+    }
+  ],
+  ts: 1652835159,
+}
+```
+
+#### 400
+```js
+{
+  ok: false,
+  reason: "",
+  ts: 1652835159
+}
+```
+
+#### 401
+```js
+{
+  ok: false,
+  reason: "Unauthorized",
+  ts: 1652835159
+}
+```
+
+#### 404
+```js
+{
+  ok: false,
+  reason: "Not found",
+  ts: 1652835159
+}
+```
+
 ## `GET /api/management/members.info/`
 ユーザー情報の一覧を取得する
 
