@@ -31,6 +31,7 @@ Authorization Headerにトークンを入れてリクエストする。無効な
 - [`GET /api/assignments.history/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apiassignmentshistory)
 - [`GET /api/meetings.info/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apimeetingsinfo)
 - [`GET /api/management/all_assignments.info/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apimanagementall_assignmentsinfo)
+- [`GET /api/management/all_assignments.history/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apimanagementall_assignmentshistory)
 - [`GET /api/management/members.info/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apimanagementmembersinfo)
 - [`POST /api/management/members.update/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apimanagementmembersupdate)
 - [`POST /api/management/meetings.update/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apimanagementmeetingsupdate)
