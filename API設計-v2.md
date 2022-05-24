@@ -441,21 +441,27 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
   assignments: [
     {
       id: "U123456789",
+      assignment_id: 1000012,
       date: 20220519,
       quota_by_bot: true,
-      title: "ねこ入門"
+      title: "ねこ入門",
+      material_url: "https://example.com"
     },
     {
       id: "U234567890",
-      date: 20220526,
+      assignment_id: 1000015,
+      date: 20220530,
       quota_by_bot: false,
-      title: ""        // 講座タイトルは空文字列として取得される場合もある
+      title: "",
+      material_url: "https://example.com"
     },
     {
       id: "U123456789",
+      assignment_id: 1000023,
       date: 20220606,
       quota_by_bot: false,
-      title: "ねこのふりをする方法 - 改"
+      title: "ねこのふりをする方法"
+      material_url: ""
     }
   ],
   ts: 1652835159,
