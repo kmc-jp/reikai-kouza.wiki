@@ -11,6 +11,7 @@ CREATE TABLE history (
   assignment_id INT UNSIGNED AUTO_INCREMENT,
   member_id VARCHAR(30) NOT NULL,
   assignment_date DATE NOT NULL,
+  quota_by_bot BOOLEAN NOT NULL,
   title VARCHAR(200) NOT NULL,
   url VARCHAR(200) NOT NULL,
   PRIMARY KEY(assignment_id)
