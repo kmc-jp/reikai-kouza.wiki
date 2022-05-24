@@ -14,7 +14,7 @@ CREATE TABLE history (
   assignment_date DATE NOT NULL,
   quota_by_bot BOOLEAN NOT NULL,
   title VARCHAR(200) NOT NULL,
-  url VARCHAR(200) NOT NULL,
+  material_url VARCHAR(200) NOT NULL,
   PRIMARY KEY(assignment_id),
   FOREIGN KEY (member_id)
     REFERENCES members(id)
