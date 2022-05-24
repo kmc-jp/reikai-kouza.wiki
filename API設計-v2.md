@@ -391,71 +391,26 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
     },
     {
       date: 20220523,
-      will_be_held: false
+      will_be_held: true
     },
     {
       date: 20220526,
       will_be_held: true
     },
-    {
-      date: 20220530,
-      will_be_held: false
-    },
-    {
-      date: 20220602,
-      will_be_held: true
-    },
-    {
-      date: 20220606,
-      will_be_held: true
-    },
-    {
-      date: 20220609,
-      will_be_held: true
-    },
-    {
-      date: 20220613,
-      will_be_held: true
-    },
-    {
-      date: 20220616,
-      will_be_held: true
-    },
-    {
-      date: 20220620,
-      will_be_held: true
-    },
-    {
-      date: 20220623,
-      will_be_held: true
-    },
-    {
-      date: 20220627,
-      will_be_held: true
-    },
-    {
-      date: 20220630,
-      will_be_held: true
-    },
-    {
-      date: 20220704,
-      will_be_held: true
-    },
-    {
-      date: 20220707,
-      will_be_held: true
-    },
+
+    // 中略
+
     {
       date: 20220711,
       will_be_held: true
     },
     {
       date: 20220714,
-      will_be_held: true
+      will_be_held: false
     },
     {
       date: 20220718,
-      will_be_held: true
+      will_be_held: false
     }
   ],
   ts: 1652835159,
