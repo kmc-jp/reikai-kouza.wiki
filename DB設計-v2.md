@@ -3,7 +3,7 @@ CREATE TABLE members (
   id VARCHAR(30) PRIMARY KEY,
   registration_date DATE NOT NULL,
   preferred_day_of_week TINYINT UNSIGNED NOT NULL,
-  active BOOLEAN NOT NULL,
+  is_active BOOLEAN NOT NULL,
 );
 ```
 
@@ -28,7 +28,7 @@ CREATE TABLE history (
 ```mysql
 CREATE TABLE meetings (
   date DATE PRIMARY KEY,
-  held BOOLEAN NOT NULL,
+  will_be_held BOOLEAN NOT NULL,
 )
 ```
 
