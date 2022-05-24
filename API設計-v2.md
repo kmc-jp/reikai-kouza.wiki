@@ -460,7 +460,7 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
       assignment_id: 1000023,
       date: 20220606,
       quota_by_bot: false,
-      title: "ねこのふりをする方法"
+      title: "ねこのふりをする方法",
       material_url: ""
     }
   ],
