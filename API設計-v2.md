@@ -670,11 +670,55 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 ```js
 {
   ok: true,
-  changed_meeting: {
+  updated_meeting: {
     date: 20220718,
-    held: false
+    will_be_held: false
   },
-  ts: 1652835159
+  meetings: [
+    {
+      date: 20220519,
+      will_be_held: true
+    },
+    {
+      date: 20220523,
+      will_be_held: true
+    },
+    {
+      date: 20220526,
+      will_be_held: true
+    },
+
+    // 中略
+
+    {
+      date: 20220711,
+      will_be_held: true
+    },
+    {
+      date: 20220714,
+      will_be_held: false
+    },
+    {
+      date: 20220718,
+      will_be_held: false
+    }
+
+    // 中略
+
+    {
+      date: 20220912,
+      will_be_held: true
+    },
+    {
+      date: 20220915,
+      will_be_held: true
+    },
+    {
+      date: 20220919,
+      will_be_held: true
+    }
+  ],
+  ts: 1652835159,
 }
 ```
 
