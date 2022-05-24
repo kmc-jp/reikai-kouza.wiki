@@ -130,7 +130,7 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
     assignment_id: 1000012,
     date: 20220526,
     quota_by_bot: true,
-    title: "ねこ入門".
+    title: "ねこ入門",
     material_url: ""
   },
   id: "U123456789",
