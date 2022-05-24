@@ -16,3 +16,15 @@ CREATE TABLE history (
   PRIMARY KEY(assignment_id)
 ) AUTO_INCREMENT = 10000;
 ```
+
+例会講座が行われない日を管理するテーブルを追加
+
+### テーブルの構造
+
+| 日付 |
+| ---- |
+| 20220407 |
+
+```
+create table reikai_kouza_holidays (holidays int);
+```
