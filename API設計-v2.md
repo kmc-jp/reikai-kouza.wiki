@@ -387,75 +387,75 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
   meetings: [
     {
       date: 20220519,
-      held: true
+      will_be_held: true
     },
     {
       date: 20220523,
-      held: false
+      will_be_held: false
     },
     {
       date: 20220526,
-      held: true
+      will_be_held: true
     },
     {
       date: 20220530,
-      held: false
+      will_be_held: false
     },
     {
       date: 20220602,
-      held: true
+      will_be_held: true
     },
     {
       date: 20220606,
-      held: true
+      will_be_held: true
     },
     {
       date: 20220609,
-      held: true
+      will_be_held: true
     },
     {
       date: 20220613,
-      held: true
+      will_be_held: true
     },
     {
       date: 20220616,
-      held: true
+      will_be_held: true
     },
     {
       date: 20220620,
-      held: true
+      will_be_held: true
     },
     {
       date: 20220623,
-      held: true
+      will_be_held: true
     },
     {
       date: 20220627,
-      held: true
+      will_be_held: true
     },
     {
       date: 20220630,
-      held: true
+      will_be_held: true
     },
     {
       date: 20220704,
-      held: true
+      will_be_held: true
     },
     {
       date: 20220707,
-      held: true
+      will_be_held: true
     },
     {
       date: 20220711,
-      held: true
+      will_be_held: true
     },
     {
       date: 20220714,
-      held: true
+      will_be_held: true
     },
     {
       date: 20220718,
-      held: true
+      will_be_held: true
     }
   ],
   ts: 1652835159,
