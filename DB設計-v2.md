@@ -1,8 +1,9 @@
 ```mysql
 CREATE TABLE members (
-  member_id VARCHAR(30) PRIMARY KEY,
+  id VARCHAR(30) PRIMARY KEY,
   registration_date DATE NOT NULL,
-  preferred_day_of_week TINYINT UNSIGNED NOT NULL
+  preferred_day_of_week TINYINT UNSIGNED NOT NULL,
+  active BOOLEAN NOT NULL,
 );
 ```
 
@@ -15,6 +16,9 @@ CREATE TABLE history (
   title VARCHAR(200) NOT NULL,
   url VARCHAR(200) NOT NULL,
   PRIMARY KEY(assignment_id),
+  FOREIGN KEY (member_id)
+    REFERENCES members(id)
+    ON DELETE RESTRICT ON UPDATE RESTRICT,
   FOREIGN KEY (assignment_date)
     REFERENCES meetings(date)
     ON DELETE RESTRICT ON UPDATE RESTRICT
