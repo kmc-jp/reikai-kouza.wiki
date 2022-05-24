@@ -1,12 +1,18 @@
 ```mysql
-create table reikai_kouza (
-  id varchar(30),
-  registration_date int,
-  preferred_day_of_week tinyint,
-  assigned_date int,
-  assignment_group int,
-  announced_date int,
-  announcement_status tinyint,
-  message_ts varchar(20)
+CREATE TABLE members (
+  member_id VARCHAR(30) PRIMARY KEY,
+  registration_date DATE NOT NULL,
+  preferred_day_of_week TINYINT NOT NULL
 );
+```
+
+```mysql
+CREATE TABLE history (
+  assignment_id INT UNSIGNED AUTO_INCREMENT,
+  member_id VARCHAR(30) NOT NULL,
+  assignment_date DATE NOT NULL,
+  title VARCHAR(200) NOT NULL,
+  url VARCHAR(200) NOT NULL,
+  PRIMARY KEY(assignment_id)
+) auto_increment = 10000;
 ```
