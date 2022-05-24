@@ -22,7 +22,7 @@ CREATE TABLE history (
   FOREIGN KEY (assignment_date)
     REFERENCES meetings(date)
     ON DELETE RESTRICT ON UPDATE RESTRICT,
-) AUTO_INCREMENT = 10000;
+) AUTO_INCREMENT = 1000000;
 ```
 
 ```mysql
