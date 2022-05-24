@@ -498,12 +498,9 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 ## `GET /api/management/members.info/`
 ユーザー情報の一覧を取得する
 
-`id`を除き、レスポンスに含ませたいフィルードは`,`で結合して記述する
-
 ### パラメーター例
 ```js
 {
-  filter: "preferred_day_of_week, assigned_date",        // idは常に含まれるので、指定しなくても良い
   id: "U123456789,U234567890"
 }
 ```
@@ -516,14 +513,16 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
   ok: true,
   members: [
     {
-      assigned_date: 20220519,
-      id: U123456789,
-      preferred_day_of_week: "Monday"
+      id: "U123456789",
+      is_active: true,
+      preferred_day_of_week: "Monday",
+      registration_date: 20211107,
     },
     {
-      assigned_date: 20220526,
-      id: U234567890,
-      preferred_day_of_week: "Both"
+      id: "U234567890",
+      is_active: false,
+      preferred_day_of_week: "Both",
+      registration_date: 20211111,
     }
   ],
   ts: 1652835159
@@ -563,8 +562,15 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 ### パラメーター例
 ```js
 {
-  action: "delete",
+  action: "add",
   id: "U123456789,U234567890"
+}
+```
+
+```js
+{
+  action: "delete",
+  id: "U123456789"
 }
 ```
 
@@ -575,12 +581,32 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 {
   ok: true,
   result: {
-    action: "delete",
+    action: "add",
     id: [
       "U123456789",
       "U234567890"
     ]
   },
+  members: [
+    {
+      id: "U123456789",
+      is_active: true,
+      preferred_day_of_week: "Both",
+      registration_date: 20220524,
+    },
+    {
+      id: "U234567890",
+      is_active: true,
+      preferred_day_of_week: "Both",
+      registration_date: 20220524,
+    },
+    {
+      id: "U345678901",
+      is_active: false,
+      preferred_day_of_week: "Monday",
+      registration_date: 20211111,
+    }
+  ],
   ts: 1652835159
 }
 ```
@@ -613,13 +639,13 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 ```
 
 ## `POST /api/management/meetings.update/`
-例会の開催情報を更新する
+例会の開催情報を更新する。4ヶ月先の情報まで変更できる。
 
 ### パラメーター例
 ```js
 {
   date: 20220718,
-  held: false
+  will_be_held: false
 }
 ```
 
