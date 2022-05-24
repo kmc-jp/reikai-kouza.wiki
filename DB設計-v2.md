@@ -15,9 +15,8 @@ CREATE TABLE history (
   title VARCHAR(200) NOT NULL,
   url VARCHAR(200) NOT NULL,
   PRIMARY KEY(assignment_id),
-  CONSTRAINT fk__assignment_date_constraint
-    FOREIGN KEY fk__assignment_date (assignment_date)
-    REFERENCES meetings (date)
+  FOREIGN KEY (assignment_date)
+    REFERENCES meetings(date)
     ON DELETE RESTRICT ON UPDATE RESTRICT
 ) AUTO_INCREMENT = 10000;
 ```
