@@ -8,13 +8,26 @@ CREATE TABLE members (
   id VARCHAR(30) PRIMARY KEY,
   registration_date DATE NOT NULL,
   preferred_day_of_week TINYINT UNSIGNED NOT NULL,
-  is_active BOOLEAN NOT NULL,
+  is_active BOOLEAN NOT NULL
 );
 ```
 
 | Slack User ID | 登録日 | 希望曜日 | アクティブかどうか |
 | ---- | ---- | ---- | ---- |
 | U01U7S3UFAB | 20211107 | 1 | TRUE |
+
+```mysql
+CREATE TABLE meetings (
+  date DATE PRIMARY KEY,
+  will_be_held BOOLEAN NOT NULL
+);
+```
+
+| 日付 | 開催されるかどうか |
+| ---- | ---- |
+| 20220526 | TRUE |
+| 20220530 | TRUE |
+| 20220602 | FALSE |
 
 ```mysql
 CREATE TABLE history (
@@ -30,23 +43,10 @@ CREATE TABLE history (
     ON DELETE RESTRICT ON UPDATE RESTRICT,
   FOREIGN KEY (assignment_date)
     REFERENCES meetings(date)
-    ON DELETE RESTRICT ON UPDATE RESTRICT,
+    ON DELETE RESTRICT ON UPDATE RESTRICT
 ) AUTO_INCREMENT = 1000000;
 ```
 
 | 講座ID | Slack User ID | 担当日 | 例会講座Botによる割り当てかどうか | 講座タイトル | スライドURL |
 | ---- | ---- | ---- | ---- | ---- | ---- |
 | 1000012 | U01U7S3UFAB | 20220526 | FALSE | "ねこを装うために必要な10のコト" | "https://example.com/i_am_cat/" |
-
-```mysql
-CREATE TABLE meetings (
-  date DATE PRIMARY KEY,
-  will_be_held BOOLEAN NOT NULL,
-)
-```
-
-| 日付 | 開催されるかどうか |
-| ---- | ---- |
-| 20220526 | TRUE |
-| 20220530 | TRUE |
-| 20220602 | FALSE |
