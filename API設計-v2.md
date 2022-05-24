@@ -171,7 +171,7 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 ### パラメーター例
 ```js
 {
-  assignment_id: "1000015",
+  assignment_id: 1000015,
   date: 20220530,
   title: "ねこ入門 - 改",
   material_url: "https://example.com"
@@ -259,7 +259,7 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 ### パラメーター例
 ```js
 {
-  assignment_id: "1000015",
+  assignment_id: 1000015,
 }
 ```
 
