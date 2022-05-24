@@ -166,15 +166,15 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 ```
 
 ## `POST /api/assignment.update/`
-確定済みの講座を延期・および講座タイトル・スライドURLの更新を行う。
+確定済みの講座の延期・および講座タイトル・スライドURLの更新を行う。
 
 ### パラメーター例
 ```js
 {
-  target: "1000015",
+  assignment_id: "1000015",
   date: 20220530,
   title: "ねこ入門 - 改",
-  material_url: https://example.com"
+  material_url: "https://example.com"
 }
 ```
 
@@ -185,11 +185,28 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 {
   ok: true,
   assignment: {
+    assignment_id: 1000015,
     date: 20220530,
-    original_date: 20220526,
     quota_by_bot: true,
-    title: "ねこ入門"
+    title: "ねこ入門",
+    material_url: "https://example.com"
   },
+  all_assignments: [
+    {
+      assignment_id: 1000015,
+      date: 20220530,
+      quota_by_bot: true,
+      title: "ねこ入門",
+      material_url: "https://example.com"
+    },
+    {
+      assignment_id: 1000019,
+      date: 20220613,
+      quota_by_bot: false,
+      title: "ねこ入門 - 改",
+      material_url: ""
+    }
+  ],
   id: "U123456789",
   ts: 1652835159
 }
@@ -242,8 +259,7 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 ### パラメーター例
 ```js
 {
-  date: 20220526,
-  id: "U123456789",
+  assignment_id: "1000015",
 }
 ```
 
@@ -254,9 +270,21 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 {
   ok: true,
   canceled_assignment: {
-    date: 20220526,
-    quota_by_bot: false
+    assignment_id: 1000015,
+    date: 20220530,
+    quota_by_bot: true,
+    title: "ねこ入門",
+    material_url: "https://example.com"
   },
+  all_assignments: [
+    {
+      assignment_id: 1000019,
+      date: 20220613,
+      quota_by_bot: false,
+      title: "ねこ入門 - 改",
+      material_url: ""
+    }
+  ],
   id: "U123456789",
   ts: 1652835159
 }
@@ -301,15 +329,19 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
   assignments: [
     {
       id: "U123456789",
+      assignment_id: 1000012,
       date: 20220519,
       quota_by_bot: true,
-      title: "ねこ入門"
+      title: "ねこ入門",
+      material_url: "https://example.com"
     },
     {
       id: "U234567890",
-      date: 20220526,
+      assignment_id: 1000015,
+      date: 20220530,
       quota_by_bot: false,
-      title: "ねこのふりをする方法"
+      title: "ねこのふりをする方法",
+      material_url: ""
     }
   ],
   ts: 1652835159,
