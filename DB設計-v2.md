@@ -1,4 +1,9 @@
 ```mysql
+CREATE DATABASE reikai_kouza;
+USE reikai_kouza;
+```
+
+```mysql
 CREATE TABLE members (
   id VARCHAR(30) PRIMARY KEY,
   registration_date DATE NOT NULL,
