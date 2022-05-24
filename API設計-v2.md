@@ -166,23 +166,15 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 ```
 
 ## `POST /api/assignment.update/`
-確定済みの講座を延期・および講座タイトルの更新を行う。
+確定済みの講座を延期・および講座タイトル・スライドURLの更新を行う。
 
 ### パラメーター例
 ```js
 {
-  from: 20220526,
-  id: "U123456789",
-  target: "date",
-  to: 20220530
-}
-```
-
-```js
-{
-  id: "U123456789",
-  target: "title",
-  to: "ねこ入門 - 改"
+  target: "1000015",
+  date: 20220530,
+  title: "ねこ入門 - 改",
+  material_url: https://example.com"
 }
 ```
 
