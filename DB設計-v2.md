@@ -7,6 +7,10 @@ CREATE TABLE members (
 );
 ```
 
+| Slack User ID | 登録日 | 希望曜日 | アクティブかどうか |
+| ---- | ---- | ---- | ---- |
+| U01U7S3UFAB | 20211107 | 1 | TRUE |
+
 ```mysql
 CREATE TABLE history (
   assignment_id INT UNSIGNED AUTO_INCREMENT,
@@ -24,6 +28,10 @@ CREATE TABLE history (
     ON DELETE RESTRICT ON UPDATE RESTRICT,
 ) AUTO_INCREMENT = 1000000;
 ```
+
+| 講座ID | Slack User ID | 担当日 | 例会講座Botによる割り当てかどうか | 講座タイトル | スライドURL |
+| ---- | ---- | ---- | ---- | ---- | ---- |
+| 1000012 | U01U7S3UFAB | 20220526 | FALSE | "ねこを装うために必要な10のコト" | "https://example.com/i_am_cat/" |
 
 ```mysql
 CREATE TABLE meetings (
