@@ -2,7 +2,7 @@
 CREATE TABLE members (
   member_id VARCHAR(30) PRIMARY KEY,
   registration_date DATE NOT NULL,
-  preferred_day_of_week TINYINT NOT NULL
+  preferred_day_of_week TINYINT UNSIGNED NOT NULL
 );
 ```
 
@@ -14,7 +14,11 @@ CREATE TABLE history (
   quota_by_bot BOOLEAN NOT NULL,
   title VARCHAR(200) NOT NULL,
   url VARCHAR(200) NOT NULL,
-  PRIMARY KEY(assignment_id)
+  PRIMARY KEY(assignment_id),
+  CONSTRAINT fk_assignment_date_constraint
+    FOREIGN KEY fk_assignment_date (assignment_date)
+    REFERENCES meetings (date)
+    ON DELETE RESTRICT ON UPDATE RESTRICT
 ) AUTO_INCREMENT = 10000;
 ```
 
