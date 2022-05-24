@@ -14,5 +14,5 @@ CREATE TABLE history (
   title VARCHAR(200) NOT NULL,
   url VARCHAR(200) NOT NULL,
   PRIMARY KEY(assignment_id)
-) auto_increment = 10000;
+) AUTO_INCREMENT = 10000;
 ```
