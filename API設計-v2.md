@@ -394,7 +394,67 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
       held: false
     },
     {
-      date: 20220626,
+      date: 20220526,
+      held: true
+    },
+    {
+      date: 20220530,
+      held: false
+    },
+    {
+      date: 20220602,
+      held: true
+    },
+    {
+      date: 20220606,
+      held: true
+    },
+    {
+      date: 20220609,
+      held: true
+    },
+    {
+      date: 20220613,
+      held: true
+    },
+    {
+      date: 20220616,
+      held: true
+    },
+    {
+      date: 20220620,
+      held: true
+    },
+    {
+      date: 20220623,
+      held: true
+    },
+    {
+      date: 20220627,
+      held: true
+    },
+    {
+      date: 20220630,
+      held: true
+    },
+    {
+      date: 20220704,
+      held: true
+    },
+    {
+      date: 20220707,
+      held: true
+    },
+    {
+      date: 20220711,
+      held: true
+    },
+    {
+      date: 20220714,
+      held: true
+    },
+    {
+      date: 20220718,
       held: true
     }
   ],
