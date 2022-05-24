@@ -259,7 +259,7 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 ### パラメーター例
 ```js
 {
-  assignment_id: 1000015,
+  assignment_id: 1000015
 }
 ```
 
@@ -353,6 +353,70 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 {
   ok: false,
   reason: "",
+  ts: 1652835159
+}
+```
+
+#### 401
+```js
+{
+  ok: false,
+  reason: "Unauthorized",
+  ts: 1652835159
+}
+```
+
+#### 404
+```js
+{
+  ok: false,
+  reason: "Not found",
+  ts: 1652835159
+}
+```
+
+## `GET /api/assignments.history/`
+過去に担当した例会講座の一覧を取得する
+
+### パラメーター例
+```js
+{
+  id: "U123456789"
+}
+```
+
+### レスポンス例
+
+#### 200
+```js
+{
+  ok: true,
+  assignments: [
+    {
+      assignment_id: 1000012,
+      date: 20220519,
+      quota_by_bot: true,
+      title: "ねこ入門",
+      material_url: ""
+    },
+    {
+      assignment_id: 1000033,
+      date: 20220707,
+      quota_by_bot: false,
+      title: "ねこ入門 -  改",
+      material_url: "https://example.com"
+    }
+  ],
+  id: "U123456789",
+  ts: 1652835159,
+}
+```
+
+#### 400
+```js
+{
+  ok: false,
+  reason: "ID Not Found",
   ts: 1652835159
 }
 ```
