@@ -22,6 +22,14 @@ CREATE TABLE history (
 ) AUTO_INCREMENT = 10000;
 ```
 
+```mysql
+CREATE TABLE meetings (
+  date DATE PRIMARY KEY,
+  held BOOLEAN NOT NULL,
+)
+```
+
+<!--
 例会講座が行われない日を管理するテーブルを追加
 
 ### テーブルの構造
@@ -33,3 +41,6 @@ CREATE TABLE history (
 ```
 create table reikai_kouza_holidays (holidays int);
 ```
+
+-->
+
