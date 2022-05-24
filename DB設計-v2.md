@@ -40,18 +40,8 @@ CREATE TABLE meetings (
 )
 ```
 
-<!--
-例会講座が行われない日を管理するテーブルを追加
-
-### テーブルの構造
-
-| 日付 |
-| ---- |
-| 20220407 |
-
-```
-create table reikai_kouza_holidays (holidays int);
-```
-
--->
-
+| 日付 | 開催されるかどうか |
+| ---- | ---- |
+| 20220526 | TRUE |
+| 20220530 | TRUE |
+| 20220602 | FALSE |
