@@ -35,7 +35,7 @@ Authorization Headerにトークンを入れてリクエストする。無効な
 - [`POST /api/management/meetings.update/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apimanagementmeetingsupdate)
 
 ## `GET /api/assignment/`
-SlackユーザーIDを指定して、確定している担当日の状態を取得する。
+SlackユーザーIDを指定して、確定している担当日の状態を取得する。含まれる講座の情報は当日のものまでで、それ以前のものは含まれない。また、日付のみを考慮し、時刻は無関係である。日付は日本標準時を基準とするものとする。
 
 ### パラメーター例
 ```js
