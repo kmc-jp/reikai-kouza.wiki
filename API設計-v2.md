@@ -23,6 +23,17 @@ Authorization Headerにトークンを入れてリクエストする。無効な
 
 # `/api` エンドポイント設計
 
+- [`GET /api/assignment/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apiassignment)
+- [`POST /api/assignment.register/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apiassignmentregister)
+- [`POST /api/assignment.update/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apiassignmentupdate)
+- [`POST /api/assignment.cancel/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apiassignmentcancel)
+- [`GET /api/assignments.info/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apiassignmentsinfo)
+- [`GET /api/meetings.info/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apimeetingsinfo)
+- [`GET /api/management/all_assignments.info/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apimanagementallassignmentsinfo)
+- [`GET /api/management/members.info/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apimanagementmembersinfo)
+- [`POST /api/management/members.update/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apimanagementmembersupdate)
+- [`POST /api/management/meetings.update/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apimanagementmeetingsupdate)
+
 ## `GET /api/assignment/`
 SlackユーザーIDを指定して、確定している担当日の状態を取得する。
 
@@ -266,7 +277,7 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 }
 ```
 
-## `GET /api/assignment.info/`
+## `GET /api/assignments.info/`
 直近の担当者情報を取得する (部員に公開されている範囲の情報のみ)
 
 ### レスポンス例
@@ -374,7 +385,7 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 }
 ```
 
-## `GET /api/management/assignment.info/`
+## `GET /api/management/all_assignments.info/`
 担当者情報を取得する (確定済みのもの全て)
 
 ### レスポンス例
