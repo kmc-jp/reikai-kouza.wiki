@@ -50,13 +50,32 @@ SlackユーザーIDを指定して、確定している担当日の状態を取�
 ```js
 {
   ok: true,
-  assignment: {
-    assigned: true,
-    date: 20220519,
-    quota_by_bot: true,
-    title: "ねこ入門"
-  },
+  assignments: [
+    {
+      assignment_id: 1000012,
+      date: 20220519,
+      quota_by_bot: true,
+      title: "ねこ入門",
+      material_url: "https://example.com"
+    },
+    {
+      assignment_id: 1000019,
+      date: 20220613,
+      quota_by_bot: false,
+      title: "ねこ入門 - 改",
+      material_url: ""
+    }
+  ],
   id: "U123456789",
+  ts: 1652835159
+}
+```
+
+```js
+{
+  ok: true,
+  assignments: [],
+  id: "U234567890",
   ts: 1652835159
 }
 ```
@@ -89,14 +108,13 @@ SlackユーザーIDを指定して、確定している担当日の状態を取�
 ```
 
 ## `POST /api/assignment.register/`
-SlackユーザーID・希望日・元の担当日 (botによる割り当ての場合のみ) ・枠種別・講座タイトルを指定して、講座に登録する。
+SlackユーザーID・担当日・枠種別・講座タイトルを指定して、講座に登録する。
 
 ### パラメーター例
 ```js
 {
   date: 20220526,
   id: "U123456789",
-  original_assigned: 20220519,
   quota_by_bot: true,
   title: "ねこ入門"
 }
@@ -109,9 +127,11 @@ SlackユーザーID・希望日・元の担当日 (botによる割り当ての�
 {
   ok: true,
   assignment: {
+    assignment_id: 1000012,
     date: 20220526,
     quota_by_bot: true,
-    title: "ねこ入門"
+    title: "ねこ入門".
+    material_url: ""
   },
   id: "U123456789",
   ts: 1652835159
