@@ -42,15 +42,16 @@ CREATE TABLE meetings (
 CREATE TABLE assignments (
   member_id VARCHAR(30) PRIMARY KEY,
   has_assigned BOOLEAN NOT NULL,
+  last_assigned_date DATE NOT NULL,
   FOREIGN KEY (member_id)
     REFERENCES members(id)
     ON DELETE RESTRICT ON UPDATE RESTRICT
 )
 ```
 
-| Slack User ID | 指名済みかどうか |
-| ---- | ---- |
-| "U01U7S3UFAB" | 0 |
+| Slack User ID | 指名済みかどうか | 最終割り当て日 |
+| ---- | ---- | ---- |
+| "U01U7S3UFAB" | 0 | 20220330|
 
 ## history
 講座履歴を管理
