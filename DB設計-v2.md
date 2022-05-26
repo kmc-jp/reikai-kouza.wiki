@@ -61,7 +61,8 @@ CREATE TABLE history (
   assignment_id INT UNSIGNED AUTO_INCREMENT,
   member_id VARCHAR(30) NOT NULL,
   assignment_date DATE NOT NULL,
-  quota_by_bot BOOLEAN NOT NULL,
+  is_waiting_response BOOLEAN NOT NULL,
+  has_canceled BOOLEAN NOT NULL,
   title VARCHAR(200) NOT NULL,
   material_url VARCHAR(200) NOT NULL,
   PRIMARY KEY(assignment_id),
@@ -74,6 +75,6 @@ CREATE TABLE history (
 ) AUTO_INCREMENT = 1000000;
 ```
 
-| 講座ID | Slack User ID | 担当日 | 例会講座Botによる割り当てかどうか | 講座タイトル | スライドURL |
-| ---- | ---- | ---- | ---- | ---- | ---- |
-| 1000012 | "U01U7S3UFAB" | 20220526 | 0 | "ねこを装うために必要な10のコト" | "https://example.com/i_am_cat/" |
+| 講座ID | Slack User ID | 担当日 | 返答待ちかどうか | キャンセルされたかどうか | 講座タイトル | スライドURL |
+| ---- | ---- | ---- | ---- | ---- | ---- | ---- |
+| 1000012 | "U01U7S3UFAB" | 20220526 | 0 | 0 | "ねこを装うために必要な10のコト" | "https://example.com/i_am_cat/" |
