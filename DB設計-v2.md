@@ -29,6 +29,22 @@ CREATE TABLE meetings (
 | 20220530 | TRUE |
 | 20220602 | FALSE |
 
+
+```mysql
+CREATE TABLE assignments (
+  member_id VARCHAR(30) PRIMARY KEY,
+  has_assigned BOOLEAN NOT NULL,
+  FOREIGN KEY (member_id)
+    REFERENCES members(id)
+    ON DELETE RESTRICT ON UPDATE RESTRICT
+)
+```
+
+| Slack User ID | 指名済みかどうか |
+| ---- | ---- |
+| U01U7S3UFAB | FALSE |
+
+
 ```mysql
 CREATE TABLE history (
   assignment_id INT UNSIGNED AUTO_INCREMENT,
