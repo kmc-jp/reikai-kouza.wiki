@@ -49,7 +49,7 @@ CREATE TABLE assignments (
 )
 ```
 
-| Slack User ID | 指名済みかどうか | 最終割り当て日 |
+| Slack User ID | 指名済みかどうか | 最終指名日 |
 | ---- | ---- | ---- |
 | "U01U7S3UFAB" | 0 | 20220330|
 
