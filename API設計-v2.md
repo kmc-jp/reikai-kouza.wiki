@@ -444,8 +444,111 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 ```
 
 ## `GET /api/member.info/`
+登録されたユーザー情報を取得する
+
+### パラメーター例
+```js
+{
+  id: "U123456789"
+}
+```
+
+### レスポンス例
+
+#### 200
+```js
+{
+  ok: true,
+  info: {
+      is_active: false,
+      preferred_day_of_week: "Both",
+      registration_date: 20211111,
+  },
+  id: "U123456789",
+  ts: 1652835159
+}
+```
+
+#### 400
+```js
+{
+  ok: false,
+  reason: "ID Not Found",
+  ts: 1652835159
+}
+```
+
+#### 401
+```js
+{
+  ok: false,
+  reason: "Unauthorized",
+  ts: 1652835159
+}
+```
+
+#### 404
+```js
+{
+  ok: false,
+  reason: "Not found",
+  ts: 1652835159
+}
+```
 
 ## `POST /api/member.update/`
+登録されたユーザー情報を更新する。active状態は変更できない。[`POST /api/management/meetings.update/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apimanagementmeetingsupdate) を使用する。
+
+### パラメーター例
+```js
+{
+  id: "U123456789",
+  preferred_day_of_week: "Monday"
+}
+```
+
+### レスポンス例
+
+#### 200
+```js
+{
+  ok: true,
+  info: {
+      is_active: false,
+      preferred_day_of_week: "Monday",
+      registration_date: 20211111,
+  },
+  id: "U123456789",
+  ts: 1652835159
+}
+```
+
+#### 400
+```js
+{
+  ok: false,
+  reason: "ID Not Found",
+  ts: 1652835159
+}
+```
+
+#### 401
+```js
+{
+  ok: false,
+  reason: "Unauthorized",
+  ts: 1652835159
+}
+```
+
+#### 404
+```js
+{
+  ok: false,
+  reason: "Not found",
+  ts: 1652835159
+}
+```
 
 ## `GET /api/meetings.info/`
 2ヶ月先までの例会の開催日を取得する
