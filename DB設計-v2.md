@@ -14,7 +14,7 @@ CREATE TABLE members (
 
 | Slack User ID | 登録日 | 希望曜日 | アクティブかどうか |
 | ---- | ---- | ---- | ---- |
-| U01U7S3UFAB | 20211107 | 1 | TRUE |
+| 'U01U7S3UFAB' | 20211107 | 1 | 1 |
 
 ```mysql
 CREATE TABLE meetings (
@@ -25,9 +25,9 @@ CREATE TABLE meetings (
 
 | 日付 | 開催されるかどうか |
 | ---- | ---- |
-| 20220526 | TRUE |
-| 20220530 | TRUE |
-| 20220602 | FALSE |
+| 20220526 | 1 |
+| 20220530 | 1 |
+| 20220602 | 0 |
 
 
 ```mysql
@@ -42,7 +42,7 @@ CREATE TABLE assignments (
 
 | Slack User ID | 指名済みかどうか |
 | ---- | ---- |
-| U01U7S3UFAB | FALSE |
+| 'U01U7S3UFAB' | 0 |
 
 
 ```mysql
@@ -65,4 +65,4 @@ CREATE TABLE history (
 
 | 講座ID | Slack User ID | 担当日 | 例会講座Botによる割り当てかどうか | 講座タイトル | スライドURL |
 | ---- | ---- | ---- | ---- | ---- | ---- |
-| 1000012 | U01U7S3UFAB | 20220526 | FALSE | "ねこを装うために必要な10のコト" | "https://example.com/i_am_cat/" |
+| 1000012 | 'U01U7S3UFAB' | 20220526 | 0 | 'ねこを装うために必要な10のコト' | 'https://example.com/i_am_cat/' |
