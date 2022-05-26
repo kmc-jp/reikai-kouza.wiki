@@ -3,6 +3,9 @@ CREATE DATABASE reikai_kouza;
 USE reikai_kouza;
 ```
 
+## members
+部員の情報を管理
+
 ```mysql
 CREATE TABLE members (
   id VARCHAR(30) PRIMARY KEY,
@@ -15,6 +18,9 @@ CREATE TABLE members (
 | Slack User ID | 登録日 | 希望曜日 | アクティブかどうか |
 | ---- | ---- | ---- | ---- |
 | "U01U7S3UFAB" | 20211107 | 1 | 1 |
+
+## meetings
+例会の開催情報を管理
 
 ```mysql
 CREATE TABLE meetings (
@@ -29,6 +35,8 @@ CREATE TABLE meetings (
 | 20220530 | 1 |
 | 20220602 | 0 |
 
+## assignments
+指名情報を管理
 
 ```mysql
 CREATE TABLE assignments (
@@ -44,6 +52,8 @@ CREATE TABLE assignments (
 | ---- | ---- |
 | "U01U7S3UFAB" | 0 |
 
+## history
+講座履歴を管理
 
 ```mysql
 CREATE TABLE history (
