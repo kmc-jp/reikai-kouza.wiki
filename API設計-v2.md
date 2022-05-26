@@ -29,8 +29,8 @@ Authorization Headerにトークンを入れてリクエストする。無効な
 - [`POST /api/assignment.cancel/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apiassignmentcancel)
 - [`GET /api/assignments.info/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apiassignmentsinfo)
 - [`GET /api/assignments.history/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apiassignmentshistory)
-- `GET /api/management/members.info/`
-- `POST /api/management/members.update/`
+- `GET /api/management/member.info/`
+- `POST /api/management/member.update/`
 - [`GET /api/meetings.info/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apimeetingsinfo)
 - [`GET /api/management/all_assignments.info/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apimanagementall_assignmentsinfo)
 - [`GET /api/management/all_assignments.history/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apimanagementall_assignmentshistory)
@@ -442,6 +442,10 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
   ts: 1652835159
 }
 ```
+
+## `GET /api/management/member.info/`
+
+## `POST /api/management/member.update/`
 
 ## `GET /api/meetings.info/`
 2ヶ月先までの例会の開催日を取得する
