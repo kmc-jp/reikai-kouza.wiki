@@ -39,7 +39,7 @@ Authorization Headerにトークンを入れてリクエストする。無効な
 - [`POST /api/management/meetings.update/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apimanagementmeetingsupdate)
 
 ## エラー
-不正なAPIトークンが検知された場合、およびリクエスト署名の検証に失敗した場合は401、エンドポイントの指定が不正確だった場合は404、その他の場合は400で返却する。
+不正なAPIトークンが検知された場合は401、エンドポイントの指定が不正確だった場合は404、その他の場合は400で返却する。
 
 ## 日付の形式
 以下、全ての日付はこの形式で表され、この形式に従わない日付表現は全て不正とする。
