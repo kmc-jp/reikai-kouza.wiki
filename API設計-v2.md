@@ -1109,9 +1109,8 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 例えば、現時刻が `2022/6/1 18:00:00 GMT+0900 (JST)` であった場合、`X-Reikai-Kouza-Request-Timestamp` HTTP ヘッダの値が `1654073970000` よりも小さい値であった場合は、レスポンスを破棄する必要があります。
 
 ```js
-// 2022/6/1 18:00:00
-const d = new Date(2022,5,1,18,0);
-console.log(d.getTime() - 30 * 1000);
+const d = new Date(2022,5,1,18,0);           // 2022/6/1 18:00:00
+console.log(d.getTime() - 30 * 1000);        // 1654073970000
 ```
 
 ### リクエスト署名
@@ -1119,7 +1118,24 @@ APIからのレスポンスは、リクエスト署名を検証してから使�
 
 APIバージョンを示す文字列を `V`、`X-Reikai-Kouza-Request-Timestamp` HTTP ヘッダの値を `T` とします。ただし、`V` は現時点では常に文字列 `v2` です。
 
-続いて、得られたレスポンスから以下の手順で文字列 `R` を得ます。
+続いて、得られたレスポンスから空白を含めないJSON文字列を作成し、これを `R` とします。
+
+```js
+JSON.stringify({
+  ok: true,
+  assignment: {
+    assignment_id: 1000012,
+    date: 20220526,
+    quota_by_bot: true,
+    title: "ねこ入門",
+    material_url: ""
+  },
+  id: "U123456789",
+  ts: 1652835159
+});
+
+// '{"ok":true,"assignment":{"assignment_id":1000012,"date":20220526,"quota_by_bot":true,"title":"ねこ入門","material_url":""},"id":"U123456789","ts":1652835159}'
+```
 
 `V`、`T`、`R` の3つの文字列を、全て `:` で結合し、文字列 `V:T:R` を得ます。この文字列に対して、共有署名シークレットトークンをキーとしたSHA256ハッシュを計算します。この値と `X-Reikai-Kouza-Signature` HTTP ヘッダの値とを比較し、一致しない場合はレスポンスを破棄してください。
 
