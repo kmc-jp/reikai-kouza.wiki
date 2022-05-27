@@ -593,7 +593,7 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 ### エラーとなる場合 (400)
 - IDの指定が不正であった場合 (非アクティブな旧部員のIDが指定された場合も不正となる)
 - パラメーターの指定に過不足があった場合
-- `preferred_day_of_week` が `Monday`,`Thursday`,`Both`のいずれでもなかった場合
+- `preferred_day_of_week` が `Monday`, `Thursday`, `Both` のいずれでもなかった場合
 
 ## `GET /api/meetings.info/`
 2ヶ月先までの例会の開催日を取得する
@@ -663,6 +663,9 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
   ts: 1652835159
 }
 ```
+
+### エラーとなる場合 (400)
+なし
 
 ## `GET /api/management/all_assignments.info/`
 担当者情報を取得する (確定済みのもの全て)
