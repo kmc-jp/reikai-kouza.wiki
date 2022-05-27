@@ -78,3 +78,34 @@ CREATE TABLE history (
 | 講座ID | Slack User ID | 担当日 | キャンセルされたかどうか | 講座タイトル | スライドURL |
 | ---- | ---- | ---- | ---- | ---- | ---- |
 | 1000012 | "U01U7S3UFAB" | 20220526 | 0 | "ねこを装うために必要な10のコト" | "https://example.com/i_am_cat/" |
+
+## tokens
+認可用トークンの管理
+
+```mysql
+CREATE TABLE tokens (
+  token VARCHAR(200) PRIMARY KEY,
+  is_management_permission_required BOOLEAN NOT NULL
+);
+```
+
+| トークン (SHA256ハッシュ) | 講座管理者用のトークンであるかどうか |
+| ---- | ---- |
+| "765edc39396a54a8b64f84c78e4dbd23a93f253f10d33ea6e172fdedebe58090" | 1 |
+
+## owners
+講座管理者を管理
+
+```mysql
+CREATE TABLE tokens (
+  id VARCHAR(30) PRIMARY KEY,
+  FOREIGN KEY (member_id)
+    REFERENCES members(id)
+    ON DELETE RESTRICT ON UPDATE RESTRICT
+);
+```
+
+| ID |
+| ---- |
+| "U01U7S3UFAB" |
+
