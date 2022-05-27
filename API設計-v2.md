@@ -1139,3 +1139,21 @@ JSON.stringify({
 
 `V`、`T`、`R` の3つの文字列を、全て `:` で結合し、文字列 `V:T:R` を得ます。この文字列に対して、共有署名シークレットトークンをキーとしたSHA256ハッシュを計算します。この値と `X-Reikai-Kouza-Signature` HTTP ヘッダの値とを比較し、一致しない場合はレスポンスを破棄してください。
 
+```js
+const crypto = require("crypto");
+
+const SECRET_TOKEN = "SECRET_TOKEN";
+const V = "v2";
+const T = 1654074000000;
+const R = '{"ok":true,"assignment":{"assignment_id":1000012,"date":20220526,"quota_by_bot":true,"title":"ねこ入門","material_url":""},"id":"U123456789","ts":1652835159}';
+
+const baseString = `${V}:${T}:${R}`;
+
+const hash = crypto.createHmac("sha256", SECRET_TOKEN).update(baseString).digest("hex");
+
+console.log(`Base String: ${baseString}`);
+// Base String: v2:1654074000000:{"ok":true,"assignment":{"assignment_id":1000012,"date":20220526,"quota_by_bot":true,"title":"ねこ入門","material_url":""},"id":"U123456789","ts":1652835159}
+
+console.log(`Hash: ${hash}`);
+// Hash: f79bbf6f4f88dc47f974df220e12e17d390c80e585392cc0637f4b5477eed909
+```
