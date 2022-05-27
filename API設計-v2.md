@@ -38,6 +38,9 @@ Authorization Headerにトークンを入れてリクエストする。無効な
 - [`POST /api/management/members.update/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apimanagementmembersupdate)
 - [`POST /api/management/meetings.update/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apimanagementmeetingsupdate)
 
+## エラー
+不正なAPIトークンが検知された場合、およびリクエスト署名の検証に失敗した場合は401、エンドポイントの指定が不正確だった場合は404、その他の場合は400で返却する。
+
 ## `GET /api/assignment/`
 SlackユーザーIDを指定して、確定している担当日の状態を取得する。含まれる講座の情報は当日のものまでで、それ以前のものは含まれない。また、日付のみを考慮し、時刻は無関係である。日付は日本標準時を基準とするものとする。
 
@@ -110,6 +113,9 @@ SlackユーザーIDを指定して、確定している担当日の状態を取�
   ts: 1652835159
 }
 ```
+
+### エラーとなる場合
+- IDの指定が不正であった場合
 
 ## `POST /api/assignment.register/`
 SlackユーザーID・担当日・枠種別・講座タイトルを指定して、講座に登録する。
