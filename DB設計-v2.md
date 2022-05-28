@@ -80,7 +80,7 @@ CREATE TABLE history (
 | 1000012 | "U01U7S3UFAB" | 20220526 | 0 | "ねこを装うために必要な10のコト" | "https://example.com/i_am_cat/" |
 
 ## tokens
-認可用トークンの管理
+APIトークンの管理
 
 ```mysql
 CREATE TABLE tokens (
@@ -89,7 +89,28 @@ CREATE TABLE tokens (
 );
 ```
 
-| トークン (SHA256ハッシュ) | 講座管理者用のトークンであるかどうか |
+| トークン (SHA256ハッシュ) | 権限レベルがAdminかどうか |
+| ---- | ---- |
+| "765edc39396a54a8b64f84c78e4dbd23a93f253f10d33ea6e172fdedebe58090" | 1 |
+
+## nonces
+nonceの管理
+
+```mysql
+CREATE TABLE nonces (
+  nonce VARCHAR(200) PRIMARY KEY,
+  opaque VARCHAR(200) UNIQUE NOT NULL,
+  id VARCHAR(30) NOT NULL,
+  is_admin_level BOOLEAN NOT NULL,
+  nc TINYINT NOT NULL,
+  valid_until DATETIME NOT NULL,
+  FOREIGN KEY (id)
+    REFERENCES members(id)
+    ON DELETE RESTRICT ON UPDATE RESTRICT
+);
+```
+
+| nonce | 権限レベルがAdminかどうか |
 | ---- | ---- |
 | "765edc39396a54a8b64f84c78e4dbd23a93f253f10d33ea6e172fdedebe58090" | 1 |
 
