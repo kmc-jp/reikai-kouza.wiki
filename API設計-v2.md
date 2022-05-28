@@ -21,7 +21,7 @@ Authorization Headerにトークンを入れてリクエストする。無効な
 - `/slash`
 スラッシュコマンド用エンドポイント
 
-# `/api` エンドポイント設計
+# `/api` エンドポイント一覧
 
 - [`GET /api/assignment/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apiassignment)
 - [`POST /api/assignment.register/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apiassignmentregister)
@@ -40,6 +40,8 @@ Authorization Headerにトークンを入れてリクエストする。無効な
 
 ## エラー
 以下に示す認可の手続きにおいて、認可が拒否された場合は401、エンドポイントの指定が不正確だった場合は404、その他の場合は400で返却する。
+
+# API概要
 
 ## 日付の形式
 以下、全ての日付はこの形式で表され、この形式に従わない日付表現は全て不正とする。
