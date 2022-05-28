@@ -39,7 +39,77 @@ Authorization Headerにトークンを入れてリクエストする。無効な
 - [`POST /api/management/meetings.update/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apimanagementmeetingsupdate)
 
 ## エラー
-以下に示す認可の手続きにおいて、認可が拒否された場合は401、エンドポイントの指定が不正確だった場合は404、その他の場合は400で返却する。
+以下に示す認可の手続きにおいて、認可が拒否された場合は401、不正なエンドポイントの指定が行われた場合は404、その他の場合は400で返却する。
+
+# 認可・リクエスト署名の検証
+ここでは、このAPIを使用するにあたっての認可およびリクエスト署名の検証手続きと、使用上の注意点を示す。
+
+## 認可の手続き
+`Authorization Header` にAPIトークンをのせて送信する。SHA256ハッシュをトークンの管理テーブルから探し、見つかれば認可される。
+
+## レスポンスの検証
+以下のトークンを使用します。
+- APIトークン
+- 共有署名シークレットトークン
+
+保存場所と保存方法は以下の通りです。
+- APIトークン：
+- 共有署名シークレットトークン：
+
+### タイムスタンプの確認
+`X-Reikai-Kouza-Request-Timestamp` HTTP ヘッダの値を確認し、30秒以上前の時刻を表すタイムスタンプだった場合はレスポンスを破棄してください。
+
+例えば、現時刻が `2022/6/1 18:00:00 GMT+0900 (JST)` であった場合、`X-Reikai-Kouza-Request-Timestamp` HTTP ヘッダの値が `1654073970000` よりも小さい値であった場合は、レスポンスを破棄する必要があります。
+
+```js
+const d = new Date(2022,5,1,18,0);           // 2022/6/1 18:00:00
+console.log(d.getTime() - 30 * 1000);        // 1654073970000
+```
+
+### リクエスト署名の検証
+APIからのレスポンスは、リクエスト署名を検証してから使用する必要があります。検証の手順は以下の通りです。
+
+APIバージョンを示す文字列を `V`、`X-Reikai-Kouza-Request-Timestamp` HTTP ヘッダの値を `T` とします。ただし、`V` は現時点では常に文字列 `v2` です。
+
+続いて、得られたレスポンスから空白を含めないJSON文字列を作成し、これを `R` とします。
+
+```js
+JSON.stringify({
+  ok: true,
+  assignment: {
+    assignment_id: 1000012,
+    date: 20220526,
+    quota_by_bot: true,
+    title: "ねこ入門",
+    material_url: ""
+  },
+  id: "U123456789",
+  ts: 1652835159
+});
+
+// '{"ok":true,"assignment":{"assignment_id":1000012,"date":20220526,"quota_by_bot":true,"title":"ねこ入門","material_url":""},"id":"U123456789","ts":1652835159}'
+```
+
+`V`、`T`、`R` の3つの文字列を、全て `:` で結合し、文字列 `V:T:R` を得ます。この文字列に対して、共有署名シークレットトークンをキーとしたSHA256ハッシュを計算します。この値と `X-Reikai-Kouza-Signature` HTTP ヘッダの値とを比較し、一致しない場合はレスポンスを破棄してください。
+
+```js
+const crypto = require("crypto");
+
+const SECRET_TOKEN = "SECRET_TOKEN";
+const V = "v2";
+const T = 1654074000000;
+const R = '{"ok":true,"assignment":{"assignment_id":1000012,"date":20220526,"quota_by_bot":true,"title":"ねこ入門","material_url":""},"id":"U123456789","ts":1652835159}';
+
+const baseString = `${V}:${T}:${R}`;
+
+const hash = crypto.createHmac("sha256", SECRET_TOKEN).update(baseString).digest("hex");
+
+console.log(`Base String: ${baseString}`);
+// Base String: v2:1654074000000:{"ok":true,"assignment":{"assignment_id":1000012,"date":20220526,"quota_by_bot":true,"title":"ねこ入門","material_url":""},"id":"U123456789","ts":1652835159}
+
+console.log(`Hash: ${hash}`);
+// Hash: f79bbf6f4f88dc47f974df220e12e17d390c80e585392cc0637f4b5477eed909
+```
 
 # API概要
 
@@ -1092,73 +1162,3 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 - 日付の形式が不正であった場合
 - 指定された日程が月曜日でも木曜日でもなかった場合
 - パラメーターの指定に過不足があった場合
-
-# 認可・リクエスト署名の検証
-ここでは、このAPIを使用するにあたっての使用上の注意点を示します。
-
-## 認可の手続き
-`Authorization Header` にAPIトークンをのせて送信する。SHA256ハッシュをトークンの管理テーブルから探し、見つかれば認可される。
-
-## レスポンスの検証
-以下のトークンを使用します。
-- APIトークン
-- 共有署名シークレットトークン
-
-保存場所と保存方法は以下の通りです。
-- APIトークン：
-- 共有署名シークレットトークン：
-
-### タイムスタンプの確認
-`X-Reikai-Kouza-Request-Timestamp` HTTP ヘッダの値を確認し、30秒以上前の時刻を表すタイムスタンプだった場合はレスポンスを破棄してください。
-
-例えば、現時刻が `2022/6/1 18:00:00 GMT+0900 (JST)` であった場合、`X-Reikai-Kouza-Request-Timestamp` HTTP ヘッダの値が `1654073970000` よりも小さい値であった場合は、レスポンスを破棄する必要があります。
-
-```js
-const d = new Date(2022,5,1,18,0);           // 2022/6/1 18:00:00
-console.log(d.getTime() - 30 * 1000);        // 1654073970000
-```
-
-### リクエスト署名の検証
-APIからのレスポンスは、リクエスト署名を検証してから使用する必要があります。検証の手順は以下の通りです。
-
-APIバージョンを示す文字列を `V`、`X-Reikai-Kouza-Request-Timestamp` HTTP ヘッダの値を `T` とします。ただし、`V` は現時点では常に文字列 `v2` です。
-
-続いて、得られたレスポンスから空白を含めないJSON文字列を作成し、これを `R` とします。
-
-```js
-JSON.stringify({
-  ok: true,
-  assignment: {
-    assignment_id: 1000012,
-    date: 20220526,
-    quota_by_bot: true,
-    title: "ねこ入門",
-    material_url: ""
-  },
-  id: "U123456789",
-  ts: 1652835159
-});
-
-// '{"ok":true,"assignment":{"assignment_id":1000012,"date":20220526,"quota_by_bot":true,"title":"ねこ入門","material_url":""},"id":"U123456789","ts":1652835159}'
-```
-
-`V`、`T`、`R` の3つの文字列を、全て `:` で結合し、文字列 `V:T:R` を得ます。この文字列に対して、共有署名シークレットトークンをキーとしたSHA256ハッシュを計算します。この値と `X-Reikai-Kouza-Signature` HTTP ヘッダの値とを比較し、一致しない場合はレスポンスを破棄してください。
-
-```js
-const crypto = require("crypto");
-
-const SECRET_TOKEN = "SECRET_TOKEN";
-const V = "v2";
-const T = 1654074000000;
-const R = '{"ok":true,"assignment":{"assignment_id":1000012,"date":20220526,"quota_by_bot":true,"title":"ねこ入門","material_url":""},"id":"U123456789","ts":1652835159}';
-
-const baseString = `${V}:${T}:${R}`;
-
-const hash = crypto.createHmac("sha256", SECRET_TOKEN).update(baseString).digest("hex");
-
-console.log(`Base String: ${baseString}`);
-// Base String: v2:1654074000000:{"ok":true,"assignment":{"assignment_id":1000012,"date":20220526,"quota_by_bot":true,"title":"ねこ入門","material_url":""},"id":"U123456789","ts":1652835159}
-
-console.log(`Hash: ${hash}`);
-// Hash: f79bbf6f4f88dc47f974df220e12e17d390c80e585392cc0637f4b5477eed909
-```
