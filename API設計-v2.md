@@ -49,7 +49,7 @@ Authorization Headerにトークンを入れてリクエストする。無効な
 - 共有署名シークレットトークン
 
 保存場所と保存方法は以下の通りとする。
-- APIトークン：SHA256ハッシュを`tokens`テーブルに保存
+- APIトークン：SHA256ハッシュを `tokens` テーブルに保存
 - 共有署名シークレットトークン：外部ファイルに保存
 
 ## 認可の手続き
@@ -92,8 +92,25 @@ Authorization: Digest
     opaque="FQhe/qaU925kfnzjCev0ciny7QMkPqMAFRtzCUYo5tdS"
 ```
 
+### 401を返却する場合のヘッダ形式 (`WWW-Authenticate`)
+
+#### `/api/auth/` の場合
+上記の通り
+```
+WWW-Authenticate: Digest
+    realm="reikai-kouza@ryokohbato.me",
+    qop="auth",
+    algorithm=SHA-256,
+    nonce="7ypf/xlj9XXwfDPEoM4URrv/xwf94BcCAzFZH4GiTo0v",
+    opaque="FQhe/qaU925kfnzjCev0ciny7QMkPqMAFRtzCUYo5tdS"
+```
+の形式
+
+#### `/api/auth/` 以外の場合
+nonceは生成されないため、`WWW-Authenticate` ヘッダはない。
+
 ## レスポンスの検証
-以下に示す通り、`タイムスタンプの確認`および`リクエスト署名の検証`を必ず行うこと
+以下に示す通り、`タイムスタンプの確認` および `リクエスト署名の検証` を必ず行うこと
 
 ### タイムスタンプの確認
 `X-Reikai-Kouza-Request-Timestamp` HTTP ヘッダの値を確認し、30秒以上前の時刻を表すタイムスタンプだった場合はレスポンスを破棄する。
