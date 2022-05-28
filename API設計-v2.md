@@ -54,9 +54,9 @@ Authorization Headerにトークンを入れてリクエストする。無効な
 - 共有署名シークレットトークン：外部ファイルに保存
 
 ## 権限レベル
-- Normal：通常権限で実行・IDが部員として登録されている必要がある
-- Normal+：通常権限で実行・IDが部員として登録されている必要がある・自分のID以外を指定した場合は401エラー
-- Admin：管理者権限で実行・IDが管理者として登録されている必要がある・全てのIDに対する操作を実行可能
+- ![Normal](https://img.shields.io/badge/Level-Normal-blueviolet) / Normal：通常権限で実行・IDが部員として登録されている必要がある
+- ![Normal+](https://img.shields.io/badge/Level-Normal+-blue) / Normal+：通常権限で実行・IDが部員として登録されている必要がある・自分のID以外を指定した場合は401エラー
+- ![Admin](https://img.shields.io/badge/Level-Admin-red) / Admin：管理者権限で実行・IDが管理者として登録されている必要がある・全てのIDに対する操作を実行可能
 
 `/api/management/` APIは `Admin`、それ以外のAPIは `Normal` および `Normal+` の権限レベルが設定されている。権限レベルは下に行くほど強くなる。
 
