@@ -112,7 +112,7 @@ CREATE TABLE nonces (
 
 | nonce | opaque | Slack User ID | 権限レベルがAdminかどうか | カウント | 有効期限 |
 | ---- | ---- | ---- | ---- | ---- | ---- |
-| "" | "" | "U01U7S3UFAB" | 1 | 3 | 2022-05-29 15:00:30 |
+| "7ypf/xlj9XXwfDPEoM4URrv/xwf94BcCAzFZH4GiTo0v" | "FQhe/qaU925kfnzjCev0ciny7QMkPqMAFRtzCUYo5tdS" | "U01U7S3UFAB" | 1 | 3 | 2022-05-29 15:00:30 |
 
 ## owners
 講座管理者を管理
