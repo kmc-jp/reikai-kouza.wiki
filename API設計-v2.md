@@ -264,6 +264,8 @@ console.log(`Hash: ${hash}`);
 - パラメーターの指定に過不足があった場合
 
 ## `GET /api/assignment/`
+![Normal+](https://img.shields.io/badge/Level-Normal+-blue)
+
 SlackユーザーIDを指定して、確定している担当日の状態を取得する。含まれる講座の情報は当日のものまでで、それ以前のものは含まれない。また、日付のみを考慮し、時刻は無関係である。日付は日本標準時を基準とするものとする。
 
 ### パラメーター例
@@ -340,6 +342,8 @@ SlackユーザーIDを指定して、確定している担当日の状態を取�
 - パラメーターの指定に過不足があった場合
 
 ## `POST /api/assignment.register/`
+![Normal+](https://img.shields.io/badge/Level-Normal+-blue)
+
 SlackユーザーID・担当日・枠種別・講座タイトルを指定して、講座に登録する。
 
 ### パラメーター例
@@ -407,6 +411,8 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 - パラメーターの指定に過不足があった場合
 
 ## `POST /api/assignment.update/`
+![Normal+](https://img.shields.io/badge/Level-Normal+-blue)
+
 確定済みの講座の延期・および講座タイトル・スライドURLの更新を行う。
 
 ### パラメーター例
@@ -506,6 +512,8 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 - パラメーターの指定に過不足があった場合
 
 ## `POST /api/assignment.cancel/`
+![Normal+](https://img.shields.io/badge/Level-Normal+-blue)
+
 ユーザーIDと日付を指定して、講座の担当をキャンセルする
 
 ### パラメーター例
@@ -573,6 +581,8 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 - パラメーターの指定に過不足があった場合
 
 ## `GET /api/assignments.info/`
+![Normal](https://img.shields.io/badge/Level-Normal-blueviolet)
+
 直近の担当者情報を取得する (部員に公開されている範囲の情報のみ)
 
 ### レスポンス例
@@ -634,6 +644,8 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 なし
 
 ## `GET /api/assignments.history/`
+![Normal+](https://img.shields.io/badge/Level-Normal+-blue)
+
 過去に担当した例会講座の一覧を取得する
 
 ### パラメーター例
@@ -701,6 +713,8 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 - パラメーターの指定に過不足があった場合
 
 ## `GET /api/member.info/`
+![Normal+](https://img.shields.io/badge/Level-Normal+-blue)
+
 登録されたユーザー情報を取得する
 
 ### パラメーター例
@@ -757,6 +771,8 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 - パラメーターの指定に過不足があった場合
 
 ## `POST /api/member.update/`
+![Normal+](https://img.shields.io/badge/Level-Normal+-blue)
+
 登録されたユーザー情報を更新する。active状態は変更できない。[`POST /api/management/meetings.update/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apimanagementmeetingsupdate) を使用する。
 
 ### パラメーター例
@@ -815,6 +831,8 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 - `preferred_day_of_week` が `Monday`, `Thursday`, `Both` のいずれでもなかった場合
 
 ## `GET /api/meetings.info/`
+![Normal](https://img.shields.io/badge/Level-Normal-blueviolet)
+
 2ヶ月先までの例会の開催日を取得する
 
 ### レスポンス例
@@ -887,6 +905,8 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 なし
 
 ## `GET /api/management/all_assignments.info/`
+![Admin](https://img.shields.io/badge/Level-Admin-red)
+
 担当者情報を取得する (確定済みのもの全て)
 
 ### レスポンス例
@@ -956,6 +976,8 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 なし
 
 ## `GET /api/management/all_assignments.history/`
+![Admin](https://img.shields.io/badge/Level-Admin-red)
+
 過去の全ての例会講座の一覧を取得する
 
 ### レスポンス例
@@ -1033,6 +1055,8 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 なし
 
 ## `GET /api/management/members.info/`
+![Admin](https://img.shields.io/badge/Level-Admin-red)
+
 ユーザー情報の一覧を取得する
 
 複数のIDを指定する場合は`,`で結合し、全員を対象にする場合は`*`を指定する。
@@ -1100,6 +1124,8 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 - パラメーターの指定に過不足があった場合
 
 ## `POST /api/management/members.update/`
+![Admin](https://img.shields.io/badge/Level-Admin-red)
+
 メンバーの追加・削除を行う。1回のリクエストでは、追加と削除の一方のみ可能。複数のIDを列挙する場合は、`,`で結合して記述する
 
 ### パラメーター例
@@ -1187,6 +1213,8 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 - パラメーターの指定に過不足があった場合
 
 ## `POST /api/management/meetings.update/`
+![Admin](https://img.shields.io/badge/Level-Admin-red)
+
 例会の開催情報を更新する。4ヶ月先の情報まで変更できる。
 
 ### パラメーター例
