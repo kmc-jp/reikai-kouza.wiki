@@ -92,10 +92,10 @@ Authorization: Digest
     opaque="FQhe/qaU925kfnzjCev0ciny7QMkPqMAFRtzCUYo5tdS"
 ```
 
-### 401を返却する場合のヘッダ形式 (`WWW-Authenticate`)
+### 401を返却する場合
 
 #### `/api/auth/` の場合
-上記の通り
+`WWW-Authenticate` ヘッダは上記の通り
 ```
 WWW-Authenticate: Digest
     realm="reikai-kouza@ryokohbato.me",
@@ -108,6 +108,8 @@ WWW-Authenticate: Digest
 
 #### `/api/auth/` 以外の場合
 nonceは生成されないため、`WWW-Authenticate` ヘッダはない。
+
+ID認証が必要なAPIで、認証されていないIDに対する操作を行おうとした場合は401エラーとなる。その他、上記の認証手順において、`response` の計算結果が一致しなかった場合も同様に、401エラーが返却される。
 
 ## レスポンスの検証
 以下に示す通り、`タイムスタンプの確認` および `リクエスト署名の検証` を必ず行うこと
