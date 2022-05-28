@@ -21,7 +21,7 @@ Authorization Headerにトークンを入れてリクエストする。無効な
 - `/slash`
 スラッシュコマンド用エンドポイント
 
-# `API一覧
+# API一覧
 
 - [`GET /api/assignment/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apiassignment)
 - [`POST /api/assignment.register/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apiassignmentregister)
