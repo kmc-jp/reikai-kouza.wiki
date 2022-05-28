@@ -23,6 +23,7 @@ Authorization Headerにトークンを入れてリクエストする。無効な
 
 # API一覧
 
+- [`POST /api/auth/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apiauth)
 - [`GET /api/assignment/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apiassignment)
 - [`POST /api/assignment.register/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apiassignmentregister)
 - [`POST /api/assignment.update/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apiassignmentupdate)
