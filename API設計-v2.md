@@ -55,7 +55,11 @@ Authorization Headerにトークンを入れてリクエストする。無効な
 ## 認可の手続き
 Digest access authentication (RFC 7616) を利用した認可を行う。以下の手順を正しく踏むことでリクエストが認可される。
 
-1. `/api/auth/` にIDを指定して `POST` リクエストを行う。401で返却された場合は、指定されたIDに対して新規のnonceが発行されている。`WWW-Authenticate` ヘッダの値は以下のようになっている。
+1. `/api/auth/` にIDを指定して `POST` リクエストを行う。401で返却された場合は、指定されたIDに対して新規のnonceが発行されている。
+
+通常権限での認証を行う場合、IDはSlack User IDを指定する。管理者として認証する場合は、`"ADMIN"` と Slack User ID を `:` で結合した文字列を IDとして指定する。(例: `ADMIN:U123456789`)
+
+`WWW-Authenticate` ヘッダの値は以下のようになっている。
 
 ```
 WWW-Authenticate: Digest
@@ -92,6 +96,8 @@ Authorization: Digest
     opaque="FQhe/qaU925kfnzjCev0ciny7QMkPqMAFRtzCUYo5tdS"
 ```
 
+`response` の値が計算結果と一致すれば認証される。`username`, `nc`, `cnonce`, `response`, `opaque` のうちいずれかが不正だった場合は401エラーとなる。
+
 ### 401を返却する場合
 
 #### `/api/auth/` の場合
@@ -109,7 +115,7 @@ WWW-Authenticate: Digest
 #### `/api/auth/` 以外の場合
 nonceは生成されないため、`WWW-Authenticate` ヘッダはない。
 
-ID認証が必要なAPIで、認証されていないIDに対する操作を行おうとした場合は401エラーとなる。その他、上記の認証手順において、`response` の計算結果が一致しなかった場合も同様に、401エラーが返却される。
+`username`, `nc`, `cnonce`, `response`, `opaque` のうちいずれかが不正だった場合は401エラーとなる。また、上記の認証手順において、`response` の計算結果が一致しなかった場合も同様に、401エラーが返却される。認証されていないIDに対する操作を行おうとした場合も401エラーとなる。
 
 ## レスポンスの検証
 以下に示す通り、`タイムスタンプの確認` および `リクエスト署名の検証` を必ず行うこと
@@ -191,7 +197,11 @@ console.log(`Hash: ${hash}`);
 - `N % 4 == 0` かつ `N % 100 != 0`
 
 ## `POST /api/auth/`
-新規のnonceを発行する。401が返された場合は、新規のnonceが発行されている。詳細は `認可の手続き` を参照
+新規のnonceを発行する。401が返された場合は、新規のnonceが発行されている。
+
+通常権限での認証を行う場合、IDはSlack User IDを指定する。管理者として認証する場合は、`"ADMIN"` と Slack User ID を `:` で結合した文字列を IDとして指定する。(例: `ADMIN:U123456789`)
+
+詳細は `認可の手続き` を参照。
 
 ### パラメーター例
 ```js
@@ -231,6 +241,7 @@ console.log(`Hash: ${hash}`);
 
 ### エラーとなる場合 (400)
 - IDの指定が不正であった場合 (非アクティブな旧部員のIDが指定された場合も不正となる)
+- 管理者に登録されていない部員が管理者権限で認証を行おうとした場合
 - パラメーターの指定に過不足があった場合
 
 ## `GET /api/assignment/`
