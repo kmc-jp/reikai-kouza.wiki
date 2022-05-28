@@ -53,8 +53,44 @@ Authorization Headerにトークンを入れてリクエストする。無効な
 - 共有署名シークレットトークン：外部ファイルに保存
 
 ## 認可の手続き
-Digest (SHA256) / 30秒を期限としたnonce を予定
-<!-- `Authorization Header` にAPIトークンをのせて送信する。SHA256ハッシュをトークンの管理テーブルから探し、見つかれば認可される。-->
+Digest access authentication (RFC 7616) を利用した認可を行う。以下の手順を正しく踏むことでリクエストが認可される。
+
+1. `/api/auth/` にIDを指定して `POST` リクエストを行う。401で返却された場合は、指定されたIDに対して新規のnonceが発行されている。`WWW-Authenticate` ヘッダの値は以下のようになっている。
+
+```
+WWW-Authenticate: Digest
+    realm="reikai-kouza@ryokohbato.me",
+    qop="auth",
+    algorithm=SHA-256,
+    nonce="7ypf/xlj9XXwfDPEoM4URrv/xwf94BcCAzFZH4GiTo0v",
+    opaque="FQhe/qaU925kfnzjCev0ciny7QMkPqMAFRtzCUYo5tdS"
+```
+
+2. `username`, `nc`, `cnonce`, `response`, `opaque` を正しく指定することで任意のAPIを叩くことができる。ただし、nonceの期限は30秒なので注意。
+
+- `username` : nonceに対応するID
+- `nc` : 当該のnonceを使用して行われたリクエストの総数。(常に16進数8桁) ただし、`/api/auth/` に対するリクエストは含めない。
+- `cnonce` : クライアント側で生成される乱数
+- `response` : 以下に示す手順で生成される文字列
+- `opaque` : 同じ値を返す
+
+`response` の生成手順: `SHA256(SHA256(username:realm:API_TOKEN):nonce:nc:cnonce:qop:SHA256((method:uri)))`
+
+以下は、`/api/assignment/` にリクエストする場合の `Authorization` ヘッダの値の例である。
+
+```
+Authorization: Digest
+    realm="reikai-kouza@ryokohbato.me",
+    qop=auth,
+    algorithm=SHA-256,
+    uri="/api/assignment/",
+    username="U123456789",
+    nonce="7ypf/xlj9XXwfDPEoM4URrv/xwf94BcCAzFZH4GiTo0v",
+    nc=00000001,
+    cnonce="f2/wE4q74E6zIJEtWaHKaf5wv/H5QzzpXusqGemxURZJ",
+    response="753927fa0e85d155564e2e272a28d1802ca10daf4496794697cf8db5856cb6c1",
+    opaque="FQhe/qaU925kfnzjCev0ciny7QMkPqMAFRtzCUYo5tdS"
+```
 
 ## レスポンスの検証
 以下に示す通り、`タイムスタンプの確認`および`リクエスト署名の検証`を必ず行うこと
@@ -136,7 +172,7 @@ console.log(`Hash: ${hash}`);
 - `N % 4 == 0` かつ `N % 100 != 0`
 
 ## `POST /api/auth/`
-新規のnonceを発行する。401が返された場合は、新規のnonceが発行されている。詳細は`認可の手続き`を参照
+新規のnonceを発行する。401が返された場合は、新規のnonceが発行されている。詳細は `認可の手続き` を参照
 
 ### パラメーター例
 ```js
