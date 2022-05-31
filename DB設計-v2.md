@@ -120,7 +120,7 @@ CREATE TABLE nonces (
 ```mysql
 CREATE TABLE tokens (
   id VARCHAR(30) PRIMARY KEY,
-  FOREIGN KEY (member_id)
+  FOREIGN KEY (id)
     REFERENCES members(id)
     ON DELETE RESTRICT ON UPDATE RESTRICT
 );
