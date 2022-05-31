@@ -46,7 +46,7 @@ CREATE TABLE assignments (
   FOREIGN KEY (member_id)
     REFERENCES members(id)
     ON DELETE RESTRICT ON UPDATE RESTRICT
-)
+);
 ```
 
 | Slack User ID | 指名済みかどうか | 最終指名日 | 返答待ちかどうか | 指名メッセージタイムスタンプ |
