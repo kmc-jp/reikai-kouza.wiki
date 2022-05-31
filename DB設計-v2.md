@@ -102,7 +102,7 @@ CREATE TABLE nonces (
   opaque VARCHAR(200) UNIQUE NOT NULL,
   id VARCHAR(30) NOT NULL,
   is_admin_level BOOLEAN NOT NULL,
-  nc TINYINT NOT NULL,
+  nonce_count TINYINT NOT NULL,
   valid_until DATETIME NOT NULL,
   FOREIGN KEY (id)
     REFERENCES members(id)
@@ -118,7 +118,7 @@ CREATE TABLE nonces (
 講座管理者を管理
 
 ```mysql
-CREATE TABLE tokens (
+CREATE TABLE owners (
   id VARCHAR(30) PRIMARY KEY,
   FOREIGN KEY (id)
     REFERENCES members(id)
