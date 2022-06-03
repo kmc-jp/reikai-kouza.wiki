@@ -63,8 +63,8 @@ CREATE TABLE history (
   assignment_date DATE NOT NULL,
   is_waiting_response BOOLEAN NOT NULL,
   has_canceled BOOLEAN NOT NULL,
-  title VARCHAR(200) NOT NULL,
-  material_url VARCHAR(200) NOT NULL,
+  title VARCHAR(400) NOT NULL,
+  material_url VARCHAR(600) NOT NULL,
   PRIMARY KEY(assignment_id),
   FOREIGN KEY (member_id)
     REFERENCES members(id)
@@ -84,7 +84,7 @@ APIトークンの管理
 
 ```mysql
 CREATE TABLE tokens (
-  token VARCHAR(200) PRIMARY KEY,
+  token VARCHAR(128) PRIMARY KEY,
   is_management_permission_required BOOLEAN NOT NULL
 );
 ```
@@ -98,8 +98,8 @@ nonceの管理
 
 ```mysql
 CREATE TABLE nonces (
-  nonce VARCHAR(200) PRIMARY KEY,
-  opaque VARCHAR(200) UNIQUE NOT NULL,
+  nonce VARCHAR(64) PRIMARY KEY,
+  opaque VARCHAR(32) UNIQUE NOT NULL,
   id VARCHAR(30) NOT NULL,
   is_admin_level BOOLEAN NOT NULL,
   nonce_count TINYINT NOT NULL,
