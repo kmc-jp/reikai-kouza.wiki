@@ -19,21 +19,21 @@ V2アップデートに向けた設計
 
 # API一覧
 
-- [`POST /api/auth/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apiauth)
-- [`GET /api/assignment/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apiassignment)
-- [`POST /api/assignment.register/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apiassignmentregister)
-- [`POST /api/assignment.update/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apiassignmentupdate)
-- [`POST /api/assignment.cancel/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apiassignmentcancel)
-- [`GET /api/assignments.info/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apiassignmentsinfo)
-- [`GET /api/assignments.history/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apiassignmentshistory)
-- [`GET /api/member.info/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apimemberinfo)
-- [`POST /api/member.update/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apimemberupdate)
-- [`GET /api/meetings.info/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apimeetingsinfo)
-- [`GET /api/management/all_assignments.info/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apimanagementall_assignmentsinfo)
-- [`GET /api/management/all_assignments.history/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apimanagementall_assignmentshistory)
-- [`GET /api/management/members.info/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apimanagementmembersinfo)
-- [`POST /api/management/members.update/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apimanagementmembersupdate)
-- [`POST /api/management/meetings.update/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apimanagementmeetingsupdate)
+- [`POST /api/auth`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apiauth)
+- [`GET /api/assignment`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apiassignment)
+- [`POST /api/assignment.register`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apiassignmentregister)
+- [`POST /api/assignment.update`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apiassignmentupdate)
+- [`POST /api/assignment.cancel`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apiassignmentcancel)
+- [`GET /api/assignments.info`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apiassignmentsinfo)
+- [`GET /api/assignments.history`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apiassignmentshistory)
+- [`GET /api/member.info`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apimemberinfo)
+- [`POST /api/member.update`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apimemberupdate)
+- [`GET /api/meetings.info`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apimeetingsinfo)
+- [`GET /api/management/all_assignments.info`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apimanagementall_assignmentsinfo)
+- [`GET /api/management/all_assignments.history`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apimanagementall_assignmentshistory)
+- [`GET /api/management/members.info`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#get-apimanagementmembersinfo)
+- [`POST /api/management/members.update`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apimanagementmembersupdate)
+- [`POST /api/management/meetings.update`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apimanagementmeetingsupdate)
 
 ## エラー
 以下に示す認証の手続きにおいて、認証が拒否された場合は401、不正なエンドポイントの指定が行われた場合は404、その他の場合は400で返却する。`reason` フィールドにはエラーの詳細が記載されている場合があるが、エラーメッセージの形式は変更される場合がある。また、400番台エラー時の `reason` フィールドの存在は保証しない。
@@ -68,7 +68,7 @@ V2アップデートに向けた設計
 ## 認証の手続き
 Digest access authentication (RFC 7616) を利用した認証を行う。以下の手順を正しく踏むことでリクエストが認証される。
 
-1. `/api/auth/` にIDを指定して `POST` リクエストを行う。401で返却された場合は、指定されたIDに対して新規のnonceが発行されている。
+1. `/api/auth` にIDを指定して `POST` リクエストを行う。401で返却された場合は、指定されたIDに対して新規のnonceが発行されている。
 
 通常権限での認証を行う場合、IDはSlack User IDを指定する。管理者として認証する場合は、`"ADMIN"` と Slack User ID を `:` で結合した文字列を IDとして指定する。(例: `ADMIN:U123456789`)
 
@@ -87,7 +87,7 @@ WWW-Authenticate: Digest
 
 - `nonce`
 - `username` : nonceに対応するID
-- `nc` : 当該のnonceを使用して行われたリクエストの総数。(常に16進数8桁) ただし、`/api/auth/` に対するリクエストはリクエスト総数に含めない。
+- `nc` : 当該のnonceを使用して行われたリクエストの総数。(常に16進数8桁) ただし、`/api/auth` に対するリクエストはリクエスト総数に含めない。
 - `cnonce` : クライアント側で生成される乱数
 - `response` : 以下に示す手順で生成される文字列
 - `opaque` : 同じ値を返す
@@ -95,14 +95,14 @@ WWW-Authenticate: Digest
 
 `response` の生成手順: `SHA256(SHA256(username:realm:API_TOKEN):nonce:nc:cnonce:qop:SHA256((method:uri)))`
 
-以下は、`/api/assignment/` にリクエストする場合の `Authorization` ヘッダの値の例である。
+以下は、`/api/assignment` にリクエストする場合の `Authorization` ヘッダの値の例である。
 
 ```
 Authorization: Digest
     realm="reikai-kouza@ryokohbato.me",
     qop=auth,
     algorithm=SHA-256,
-    uri="/api/assignment/",
+    uri="/api/assignment",
     username="U123456789",
     nonce="e7012c608c1f75fe5234513fdbdd8527f6ad7e66aee4ed1a826342fa52eadbd8",
     nc=00000001,
@@ -180,7 +180,7 @@ console.log(`Hash: ${hash}`);
 
 ## ヘッダ形式
 
-### `/api/auth/` の場合
+### `/api/auth` の場合
 `WWW-Authenticate` ヘッダは上記の通り
 ```
 WWW-Authenticate: Digest
@@ -192,7 +192,7 @@ WWW-Authenticate: Digest
 ```
 の形式
 
-### `/api/auth/` 以外の場合
+### `/api/auth` 以外の場合
 nonceは生成されないため、`WWW-Authenticate` ヘッダはない。
 
 ## 401エラーになる場合
@@ -226,7 +226,7 @@ nonceは生成されないため、`WWW-Authenticate` ヘッダはない。
 
 ----------------
 
-## `POST /api/auth/`
+## `POST /api/auth`
 新規のnonceを発行する。401が返された場合は、新規のnonceが発行されている。
 
 通常権限での認証を行う場合、IDはSlack User IDを指定する。管理者として認証する場合は、`"ADMIN"` と Slack User ID を `:` で結合した文字列を IDとして指定する。(例: `ADMIN:U123456789`)
@@ -282,7 +282,7 @@ nonceは生成されないため、`WWW-Authenticate` ヘッダはない。
 - 管理者に登録されていない部員が管理者権限で認証を行おうとした場合
 - パラメーターの指定に過不足があった場合
 
-## `GET /api/assignment/`
+## `GET /api/assignment`
 ![Normal+](https://img.shields.io/badge/Level-Normal+-blue)
 
 SlackユーザーIDを指定して、確定している担当日の状態を取得する。含まれる講座の情報は当日のものまでで、それ以前のものは含まれない。また、日付のみを考慮し、時刻は無関係である。日付は日本標準時を基準とするものとする。
@@ -360,7 +360,7 @@ SlackユーザーIDを指定して、確定している担当日の状態を取�
 ### エラーとなる場合 (400)
 - パラメーターの指定に過不足があった場合
 
-## `POST /api/assignment.register/`
+## `POST /api/assignment.register`
 ![Normal+](https://img.shields.io/badge/Level-Normal+-blue)
 
 SlackユーザーID・担当日・枠種別・講座タイトルを指定して、講座に登録する。
@@ -429,7 +429,7 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 - タイトルが長すぎる場合
 - パラメーターの指定に過不足があった場合
 
-## `POST /api/assignment.update/`
+## `POST /api/assignment.update`
 ![Normal+](https://img.shields.io/badge/Level-Normal+-blue)
 
 確定済みの講座の延期・および講座タイトル・スライドURLの更新を行う。
@@ -530,7 +530,7 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 - 資料リンクが長すぎる場合
 - パラメーターの指定に過不足があった場合
 
-## `POST /api/assignment.cancel/`
+## `POST /api/assignment.cancel`
 ![Normal+](https://img.shields.io/badge/Level-Normal+-blue)
 
 ユーザーIDと日付を指定して、講座の担当をキャンセルする
@@ -599,7 +599,7 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 ### エラーとなる場合 (400)
 - パラメーターの指定に過不足があった場合
 
-## `GET /api/assignments.info/`
+## `GET /api/assignments.info`
 ![Normal](https://img.shields.io/badge/Level-Normal-blueviolet)
 
 直近の担当者情報を取得する (部員に公開されている範囲の情報のみ)
@@ -662,7 +662,7 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 ### エラーとなる場合 (400)
 なし
 
-## `GET /api/assignments.history/`
+## `GET /api/assignments.history`
 ![Normal+](https://img.shields.io/badge/Level-Normal+-blue)
 
 過去に担当した例会講座の一覧を取得する
@@ -731,7 +731,7 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 ### エラーとなる場合 (400)
 - パラメーターの指定に過不足があった場合
 
-## `GET /api/member.info/`
+## `GET /api/member.info`
 ![Normal+](https://img.shields.io/badge/Level-Normal+-blue)
 
 登録されたユーザー情報を取得する
@@ -789,7 +789,7 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 ### エラーとなる場合 (400)
 - パラメーターの指定に過不足があった場合
 
-## `POST /api/member.update/`
+## `POST /api/member.update`
 ![Normal+](https://img.shields.io/badge/Level-Normal+-blue)
 
 登録されたユーザー情報を更新する。active状態は変更できない。[`POST /api/management/meetings.update/`](https://github.com/kmc-jp/reikai-kouza/wiki/API%E8%A8%AD%E8%A8%88-v2#post-apimanagementmeetingsupdate) を使用する。
@@ -849,7 +849,7 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 - パラメーターの指定に過不足があった場合
 - `preferred_day_of_week` が `Monday`, `Thursday`, `Both` のいずれでもなかった場合
 
-## `GET /api/meetings.info/`
+## `GET /api/meetings.info`
 ![Normal](https://img.shields.io/badge/Level-Normal-blueviolet)
 
 2ヶ月先までの例会の開催日を取得する
@@ -923,7 +923,7 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 ### エラーとなる場合 (400)
 なし
 
-## `GET /api/management/all_assignments.info/`
+## `GET /api/management/all_assignments.info`
 ![Admin](https://img.shields.io/badge/Level-Admin-red)
 
 担当者情報を取得する (確定済みのもの全て)
@@ -994,7 +994,7 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 ### エラーとなる場合 (400)
 なし
 
-## `GET /api/management/all_assignments.history/`
+## `GET /api/management/all_assignments.history`
 ![Admin](https://img.shields.io/badge/Level-Admin-red)
 
 過去の全ての例会講座の一覧を取得する
@@ -1073,7 +1073,7 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 ### エラーとなる場合 (400)
 なし
 
-## `GET /api/management/members.info/`
+## `GET /api/management/members.info`
 ![Admin](https://img.shields.io/badge/Level-Admin-red)
 
 ユーザー情報の一覧を取得する
@@ -1142,7 +1142,7 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 - IDの指定が不正であった場合 (ただし、非アクティブな旧部員のIDも指定できる。`^((U[0-9A-Z]+,)*U[0-9A-Z]+|\*)$`の正規表現に一致しない場合は不正な指定として扱う。また、いずれかのIDが登録されていなかった場合も不正として扱う。)
 - パラメーターの指定に過不足があった場合
 
-## `POST /api/management/members.update/`
+## `POST /api/management/members.update`
 ![Admin](https://img.shields.io/badge/Level-Admin-red)
 
 メンバーの追加・削除を行う。1回のリクエストでは、追加と削除の一方のみ可能。複数のIDを列挙する場合は、`,`で結合して記述する
@@ -1231,7 +1231,7 @@ SlackユーザーID・担当日・枠種別・講座タイトルを指定して�
 - IDの指定が不正であった場合 (`^(U[0-9A-Z]+,)*U[0-9A-Z]+$`の正規表現に一致しない場合は不正な指定として扱う。`delete`の場合はいずれかのIDがアクティブな部員として登録されていなかった場合も不正として扱う。)
 - パラメーターの指定に過不足があった場合
 
-## `POST /api/management/meetings.update/`
+## `POST /api/management/meetings.update`
 ![Admin](https://img.shields.io/badge/Level-Admin-red)
 
 例会の開催情報を更新する。4ヶ月先の情報まで変更できる。
