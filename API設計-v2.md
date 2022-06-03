@@ -50,14 +50,16 @@ V2アップデートに向けた設計
 - 共有署名シークレットトークン：外部ファイルに保存
 
 ## 権限レベル
-- ![Normal](https://img.shields.io/badge/Level-Normal-blueviolet) / Normal：通常権限で実行・IDが部員として登録されている必要がある
-- ![Normal+](https://img.shields.io/badge/Level-Normal+-blue) / Normal+：通常権限で実行・IDが部員として登録されている必要がある・自分のID以外を指定した場合は401エラー
-- ![Admin](https://img.shields.io/badge/Level-Admin-red) / Admin：管理者権限で実行・IDが管理者として登録されている必要がある・全てのIDに対する操作を実行可能
+| 権限レベル | 概要 | 通常権限 | 管理者権限 |
+| -------- | -------- | -------- | -------- |
+| ![Normal](https://img.shields.io/badge/Level-Normal-blueviolet) |  通常権限で実行可能であり、特定のIDに紐付かないもの | 🟢 実行可能 | 🟢 実行可能 |
+| ![Normal+](https://img.shields.io/badge/Level-Normal+-blue) | 通常権限で実行可能であり、特定のIDに紐付くもの | 🟡 実行可能、ただし自分のID以外への操作を指定した場合は401エラー | 🟢 全員のIDに対する操作を実行可能 |
+| ![Admin](https://img.shields.io/badge/Level-Admin-red) | 管理者権限で実行 | 🔴 実行不可 | 🟢 全員のIDに対する操作を実行可能 |
 
 `/api/management/` APIは `Admin`、それ以外のAPIは `Normal` および `Normal+` の権限レベルが設定されている。権限レベルは下に行くほど強くなる。
 
 ## 管理者
-例会講座の管理をする部員 (基本的には会長と副会長) 、およびアプリ自身が登録されている。これは特定の部員を永遠に管理者にしないための措置である。
+例会講座の管理をする部員 (基本的には会長と副会長) 、およびアプリ自身が登録されている。アプリ自身を管理者として登録しているのは、特定の部員を永遠に管理者にしないための措置である。
 
 ## 認証の手続き
 Digest access authentication (RFC 7616) を利用した認証を行う。以下の手順を正しく踏むことでリクエストが認証される。
