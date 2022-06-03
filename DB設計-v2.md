@@ -77,7 +77,7 @@ CREATE TABLE history (
 
 | 講座ID | Slack User ID | 担当日 | キャンセルされたかどうか | 講座タイトル | スライドURL |
 | ---- | ---- | ---- | ---- | ---- | ---- |
-| 1000012 | "U01U7S3UFAB" | 20220526 | 0 | "ねこを装うために必要な10のコト" | "https://example.com/i_am_cat/" |
+| 1000012 | "U01U7S3UFAB" | 20220526 | 0 | "44Gt44GT44KS6KOF44GG44Gf44KB44Gr5b+F6KaB44GqMTDjga7jgrPjg4g=" | "aHR0cHM6Ly9leGFtcGxlLmNvbS9pX2FtX2NhdC8ucGRm" |
 
 ## tokens
 APIトークンの管理
