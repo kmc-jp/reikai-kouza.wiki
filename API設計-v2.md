@@ -115,30 +115,6 @@ Authorization: Digest
 
 `response` の値が計算結果と一致すれば通常権限または管理者権限で認証され、`nc` が更新される。
 
-### 401を返却する場合
-
-#### `/api/auth/` の場合
-`WWW-Authenticate` ヘッダは上記の通り
-```
-WWW-Authenticate: Digest
-    realm="reikai-kouza@ryokohbato.me",
-    qop="auth",
-    algorithm=SHA-256,
-    nonce="7ypf/xlj9XXwfDPEoM4URrv/xwf94BcCAzFZH4GiTo0v",
-    opaque="FQhe/qaU925kfnzjCev0ciny7QMkPqMAFRtzCUYo5tdS"
-```
-の形式
-
-#### `/api/auth/` 以外の場合
-nonceは生成されないため、`WWW-Authenticate` ヘッダはない。
-
-401エラーになるのは、以下の場合
-
-- `nonce`, `username`, `nc`, `cnonce`, `opaque` のうちいずれかが不正だった場合 (`nonce` が期限切れになっていた場合を含む)
-- 上記の認証手順において、`response` の計算結果が一致しなかった場合
-- `Normal+` の権限レベルが設定されているAPIで、認証されていないID (自分のものとは異なるID) に対する操作が指定された場合
-- `Admin` の権限レベルが設定されているAPIで、通常権限での実行が行われた場合
-
 ## レスポンスの検証
 以下に示す通り、`タイムスタンプの確認` および `リクエスト署名の検証` を必ず行うこと
 
@@ -198,6 +174,36 @@ console.log(`Hash: ${hash}`);
 ```
 
 # API概要
+ここでは、全てのAPIの概要およびパラメーターとレスポンスの例を示す。
+
+全てのAPIに対する共通の事項として、ヘッダ形式、401エラーになる場合および日付の形式について述べておく。
+
+## ヘッダ形式
+
+### `/api/auth/` の場合
+`WWW-Authenticate` ヘッダは上記の通り
+```
+WWW-Authenticate: Digest
+    realm="reikai-kouza@ryokohbato.me",
+    qop="auth",
+    algorithm=SHA-256,
+    nonce="7ypf/xlj9XXwfDPEoM4URrv/xwf94BcCAzFZH4GiTo0v",
+    opaque="FQhe/qaU925kfnzjCev0ciny7QMkPqMAFRtzCUYo5tdS"
+```
+の形式
+
+### `/api/auth/` 以外の場合
+nonceは生成されないため、`WWW-Authenticate` ヘッダはない。
+
+## 401エラーになる場合
+
+401エラーになるのは、以下の場合
+
+- `nonce`, `username`, `nc`, `cnonce`, `opaque` のうちいずれかが不正だった場合 (`nonce` が期限切れになっていた場合を含む)
+- 上記の認証手順において、`response` の計算結果が一致しなかった場合
+- `Normal+` の権限レベルが設定されているAPIで、認証されていないID (自分のものとは異なるID) に対する操作が指定された場合
+- `Admin` の権限レベルが設定されているAPIで、通常権限での実行が行われた場合
+- 管理者に登録されていない部員が管理者権限のトークンを指定した場合
 
 ## 日付の形式
 以下、全ての日付はこの形式で表され、この形式に従わない日付表現は全て不正とする。
@@ -217,6 +223,8 @@ console.log(`Hash: ${hash}`);
 ただし、西暦`N`年が閏年であることを、以下の条件のうちいずれかを満たすものとして定義する。
 - `N % 400 == 0`
 - `N % 4 == 0` かつ `N % 100 != 0`
+
+----------------
 
 ## `POST /api/auth/`
 新規のnonceを発行する。401が返された場合は、新規のnonceが発行されている。
@@ -268,6 +276,8 @@ console.log(`Hash: ${hash}`);
 ```
 
 ### エラーとなる場合 (400)
+一部は本来401を返却するべきだが、このAPIのみ例外的に全てのエラーで400を返却する。
+
 - IDの指定が不正であった場合 (非アクティブな旧部員のIDが指定された場合も不正となる)
 - 管理者に登録されていない部員が管理者権限で認証を行おうとした場合
 - パラメーターの指定に過不足があった場合
