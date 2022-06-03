@@ -79,17 +79,19 @@ WWW-Authenticate: Digest
     realm="reikai-kouza@ryokohbato.me",
     qop="auth",
     algorithm=SHA-256,
-    nonce="7ypf/xlj9XXwfDPEoM4URrv/xwf94BcCAzFZH4GiTo0v",
-    opaque="FQhe/qaU925kfnzjCev0ciny7QMkPqMAFRtzCUYo5tdS"
+    nonce="e7012c608c1f75fe5234513fdbdd8527f6ad7e66aee4ed1a826342fa52eadbd8",
+    opaque="6117832c0dc0960f24d16381f43ea4d4"
 ```
 
-2. `username`, `nc`, `cnonce`, `response`, `opaque` を正しく指定することで任意のAPIを叩くことができる。ただし、nonceの期限は30秒なので注意。
+2. `nonce`, `username`, `nc`, `cnonce`, `response`, `opaque`, `uri` を正しく指定することで任意のAPIを叩くことができる。ただし、nonceの期限は30秒なので注意。
 
+- `nonce`
 - `username` : nonceに対応するID
-- `nc` : 当該のnonceを使用して行われたリクエストの総数。(常に16進数8桁) ただし、`/api/auth/` に対するリクエストは含めない。
+- `nc` : 当該のnonceを使用して行われたリクエストの総数。(常に16進数8桁) ただし、`/api/auth/` に対するリクエストはリクエスト総数に含めない。
 - `cnonce` : クライアント側で生成される乱数
 - `response` : 以下に示す手順で生成される文字列
 - `opaque` : 同じ値を返す
+- `uri` : リクエストするエンドポイント
 
 `response` の生成手順: `SHA256(SHA256(username:realm:API_TOKEN):nonce:nc:cnonce:qop:SHA256((method:uri)))`
 
@@ -102,14 +104,14 @@ Authorization: Digest
     algorithm=SHA-256,
     uri="/api/assignment/",
     username="U123456789",
-    nonce="7ypf/xlj9XXwfDPEoM4URrv/xwf94BcCAzFZH4GiTo0v",
+    nonce="e7012c608c1f75fe5234513fdbdd8527f6ad7e66aee4ed1a826342fa52eadbd8",
     nc=00000001,
-    cnonce="f2/wE4q74E6zIJEtWaHKaf5wv/H5QzzpXusqGemxURZJ",
-    response="753927fa0e85d155564e2e272a28d1802ca10daf4496794697cf8db5856cb6c1",
-    opaque="FQhe/qaU925kfnzjCev0ciny7QMkPqMAFRtzCUYo5tdS"
+    cnonce="022fc1d9d331f7386913c0c75eb9fc3ac9a8dfe9a232c7ce9f0b94fa6e530676",
+    response="01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    opaque="6117832c0dc0960f24d16381f43ea4d4"
 ```
 
-`username`, `nc`, `cnonce`, `response`, `opaque` のうちいずれかが不正だった場合は401エラーとなる。
+`nonce`, `username`, `nc`, `cnonce`, `opaque`, `uri` のうちいずれかが不正だった場合 (`nonce` が期限切れになっていた場合を含む) は401エラーとなる。この場合も `nc` は更新される
 
 `response` の値が計算結果と一致すれば通常権限または管理者権限で認証され、`nc` が更新される。
 
@@ -132,10 +134,9 @@ nonceは生成されないため、`WWW-Authenticate` ヘッダはない。
 
 401エラーになるのは、以下の場合
 
-- `username`, `nc`, `cnonce`, `response`, `opaque` のうちいずれかが不正だった場合
+- `nonce`, `username`, `nc`, `cnonce`, `opaque` のうちいずれかが不正だった場合 (`nonce` が期限切れになっていた場合を含む)
 - 上記の認証手順において、`response` の計算結果が一致しなかった場合
-- `nonce` が期限切れになっていた場合
-- `Normal+` の権限レベルが設定されているAPIで、認証されていないID (自分のものとは異なるID) に対する操作を行おうとした場合
+- `Normal+` の権限レベルが設定されているAPIで、認証されていないID (自分のものとは異なるID) に対する操作が指定された場合
 - `Admin` の権限レベルが設定されているAPIで、通常権限での実行が行われた場合
 
 ## レスポンスの検証
