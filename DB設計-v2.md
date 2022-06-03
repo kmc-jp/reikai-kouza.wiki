@@ -91,7 +91,7 @@ CREATE TABLE tokens (
 
 | トークン (SHA256ハッシュ) | 権限レベルがAdminかどうか |
 | ---- | ---- |
-| "765edc39396a54a8b64f84c78e4dbd23a93f253f10d33ea6e172fdedebe58090" | 1 |
+| "1e6acf8c3767f50f0bebc794fc9da6d815214ca88c96a1cfcdc769a6afe605a8de5951b717bfe61789f46dc0043ab834a3f3d626e460f05f9351ff7cc64f838e" | 1 |
 
 ## nonces
 nonceの管理
@@ -112,7 +112,7 @@ CREATE TABLE nonces (
 
 | nonce | opaque | Slack User ID | 権限レベルがAdminかどうか | カウント | 有効期限 |
 | ---- | ---- | ---- | ---- | ---- | ---- |
-| "7ypf/xlj9XXwfDPEoM4URrv/xwf94BcCAzFZH4GiTo0v" | "FQhe/qaU925kfnzjCev0ciny7QMkPqMAFRtzCUYo5tdS" | "U01U7S3UFAB" | 1 | 3 | 2022-05-29 15:00:30 |
+| "e7012c608c1f75fe5234513fdbdd8527f6ad7e66aee4ed1a826342fa52eadbd8" | "6117832c0dc0960f24d16381f43ea4d4" | "U01U7S3UFAB" | 1 | 3 | 2022-05-29 15:00:30 |
 
 ## owners
 講座管理者を管理
