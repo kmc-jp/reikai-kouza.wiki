@@ -46,7 +46,7 @@ V2アップデートに向けた設計
 - [共有署名シークレットトークン](https://github.com/kmc-jp/reikai-kouza/wiki/%E6%96%87%E5%AD%97%E6%95%B0%E5%88%B6%E9%99%90-v2#api%E3%83%88%E3%83%BC%E3%82%AF%E3%83%B3--%E5%85%B1%E6%9C%89%E7%BD%B2%E5%90%8D%E3%82%B7%E3%83%BC%E3%82%AF%E3%83%AC%E3%83%83%E3%83%88%E3%83%88%E3%83%BC%E3%82%AF%E3%83%B3)
 
 保存場所と保存方法は以下の通りとする。
-- APIトークン：SHA256ハッシュを [`tokens` テーブル](https://github.com/kmc-jp/reikai-kouza/wiki/DB%E8%A8%AD%E8%A8%88-v2#tokens) に保存
+- APIトークン：Bcryptハッシュを [`tokens` テーブル](https://github.com/kmc-jp/reikai-kouza/wiki/DB%E8%A8%AD%E8%A8%88-v2#tokens) に保存
 - 共有署名シークレットトークン：外部ファイルに保存
 
 ## 権限レベル
