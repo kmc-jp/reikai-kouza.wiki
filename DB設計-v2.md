@@ -84,14 +84,14 @@ APIトークンの管理
 
 ```mysql
 CREATE TABLE tokens (
-  token VARCHAR(128) PRIMARY KEY,
+  token VARCHAR(60) PRIMARY KEY,
   is_management_permission_required BOOLEAN NOT NULL
 );
 ```
 
-| トークン (SHA256ハッシュ) | 権限レベルがAdminかどうか |
+| トークン (Bcryptハッシュ) | 権限レベルがAdminかどうか |
 | ---- | ---- |
-| "1e6acf8c3767f50f0bebc794fc9da6d815214ca88c96a1cfcdc769a6afe605a8de5951b717bfe61789f46dc0043ab834a3f3d626e460f05f9351ff7cc64f838e" | 1 |
+| "$2y$10$rEW7n3HY0eJTFSFb.v1rW.yVM46jbuK5yunMSw1PAEc376DzYnJwy" | 1 |
 
 ## nonces
 nonceの管理
